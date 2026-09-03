@@ -1,0 +1,199 @@
+<div class="records-view">
+    <aside class="records-sidebar card" aria-label="Search Filters">
+        <h3 id="filters-title">Filter Records</h3>
+        <form id="search-filters" aria-labelledby="filters-title">
+            <div class="input-group">
+                <label for="search_text">Search Name or ID</label>
+                <input type="search" id="search_text" name="search_text" placeholder="e.g. Juan Perez"
+                    class="form-control" aria-label="Search Name or ID">
+            </div>
+            <div class="input-group">
+                <label for="status_filter">Status</label>
+                <select id="status_filter" name="status_filter" class="form-control">
+                    <option value="active">Active Members Only</option>
+                    <option value="all">Include Deceased / Transferred</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="filter_barangay">Barangay</label>
+                <select id="filter_barangay" name="filter_barangay" class="form-control">
+                    <option value="- ALL -">- ALL -</option>
+                </select>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+                <button type="button" id="btn-toggle-adv-filters" class="btn-text"
+                    style="font-size: 0.85em; padding: 0;">Show Advanced Filters ▼</button>
+            </div>
+
+            <div id="advanced-filters-container" style="display: none;">
+                <div class="input-group">
+                    <label for="filter_civil">Civil Status</label>
+                    <select id="filter_civil" name="filter_civil" class="form-control">
+                        <option value="- ALL -">- ALL -</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="filter_gender">Gender / Sex</label>
+                    <select id="filter_gender" name="filter_gender" class="form-control">
+                        <option value="- ALL -">- ALL -</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="filter_disability">Disability Type</label>
+                    <select id="filter_disability" name="filter_disability" class="form-control">
+                        <option value="- ALL -">- ALL -</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="filter_edu">Education Level</label>
+                    <select id="filter_edu" name="filter_edu" class="form-control">
+                        <option value="- ALL -">- ALL -</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="filter_voter">Voter Status</label>
+                    <select id="filter_voter" name="filter_voter" class="form-control">
+                        <option value="- ALL -">- ALL -</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="filter_role">Organization Role</label>
+                    <select id="filter_role" name="filter_role" class="form-control">
+                        <option value="- ALL -">- ALL -</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display: flex; gap: var(--spacing-sm); margin-top: 15px;">
+                <button type="submit" id="btn-search" class="btn-primary" style="flex: 2;" accesskey="f">Apply
+                    <u>F</u>ilters</button>
+                <button type="button" id="btn-reset" class="btn-secondary" style="flex: 1;"
+                    onclick="document.getElementById('search-filters').reset()">Reset</button>
+            </div>
+        </form>
+    </aside>
+
+    <section class="records-main card">
+        <div class="page-header" style="padding-bottom: var(--spacing-md); margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-border); flex-shrink: 0; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1 id="records-main-heading" style="margin: 0; font-size: var(--font-size-h1, 1.75rem); color: var(--color-text-header);">Members Registry</h1>
+                <p style="margin: 4px 0 0 0; color: var(--color-label-gray);">Manage and search the complete list of registered PWD members.</p>
+                <span id="records-count-display"
+                    style="margin-top: 8px; font-size: 0.9em; color: var(--color-neutral-500); background: var(--color-row-alt); padding: 2px 8px; border-radius: 12px; display: inline-block; display: none;"
+                    aria-live="polite">Showing 0 records</span>
+            </div>
+            <button class="btn-primary" id="btn-print-list" aria-haspopup="dialog"
+                aria-controls="modal-print-options"><svg class="icon" aria-hidden="true"><use href="#icon-printer"></use></svg> Print List</button>
+        </div>
+        <div class="action-hint" aria-hidden="true" style="margin-bottom: 8px;">
+            <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> Tip: Click to view. Double-click to edit. Right-click for options. (Use wheel to scroll)
+        </div>
+        <!-- Phase C Filter Chips Container -->
+        <div id="active-filters-container" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: var(--spacing-sm); min-height: 28px;" aria-live="polite"></div>
+        <div class="list-container" style="max-height: 60vh; overflow-y: auto; outline: none; border: 1px solid var(--color-border); border-radius: var(--border-radius-md);" tabindex="-1">
+            <!-- Column Header Row -->
+            <div class="list-header" style="display: grid; grid-template-columns: 50px 2fr 1.5fr 1fr 40px; gap: 16px; align-items: center; padding: 12px 16px; background: var(--color-row-alt); font-size: 0.75rem; font-weight: 700; color: var(--color-neutral-500); text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid var(--color-border);">
+                <div>Photo</div>
+                <div>Name & ID</div>
+                <div>Barangay</div>
+                <div>Status</div>
+                <div></div>
+            </div>
+            <!-- Hidden visually but available for screen readers to define column-like structure and controls -->
+            <div class="sr-only" id="records-list-description">
+                List of Registered PWD Members. Use Up and Down arrows to navigate. Spacebar to preview. Enter to edit.
+                Context Menu key for more options.
+            </div>
+            <ul id="records-tbody" class="list-group" role="listbox" aria-labelledby="records-main-heading"
+                aria-describedby="records-list-description" tabindex="0">
+                <!-- JS injects li.list-item elements here -->
+            </ul>
+        </div>
+
+</div>
+</section>
+
+<!-- Live Excel Builder Export Modal -->
+<dialog id="modal-export-records" class="modal card" aria-labelledby="export-menu-title"
+    style="max-width: 900px; width: 95%;">
+    <div class="flex-between" style="border-bottom: 1px solid var(--color-neutral-200); padding-bottom: 12px; margin-bottom: 16px;">
+        <h4 id="export-menu-title" style="margin: 0;">Records Live Excel Builder</h4>
+        <button type="button" class="btn-outline modal-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+    </div>
+
+    <form id="form-export-records">
+        <div style="display: flex; gap: 20px;">
+            <!-- Left Pane: Mapping Controls -->
+            <div
+                style="flex: 1; border-right: 1px solid var(--color-neutral-200); padding-right: 20px; max-height: 60vh; overflow-y: auto;">
+                <div class="input-group">
+                    <label for="export_records_filename">File Name <span class="required"
+                            aria-hidden="true">*</span></label>
+                    <input type="text" id="export_records_filename" name="filename" required class="form-control"
+                        placeholder="e.g. Members_Roster">
+                </div>
+                <div class="input-group" style="margin-top: 12px; margin-bottom: 16px;">
+                    <label for="export_records_sheet_title">Sheet Title (Header Label)</label>
+                    <input type="text" id="export_records_sheet_title" name="sheet_title" class="form-control"
+                        placeholder="Optional header note in Excel">
+                </div>
+
+                <h5 style="margin-bottom: 8px; color: var(--color-neutral-700); border-bottom: 1px solid var(--color-neutral-200); padding-bottom: 4px;">
+                    Field Mapping</h5>
+                <p style="font-size: 0.85em; color: var(--color-neutral-500); margin-bottom: 12px;">Check a field and enter its starting
+                    coordinate (e.g. A4). The system will automatically suggest coordinates to save typing.</p>
+
+                <div id="export-records-builder-list" style="display: flex; flex-direction: column; gap: 8px;">
+                    <!-- JS injected rows: checkbox + label + coordinate input -->
+                </div>
+            </div>
+
+            <!-- Right Pane: Live Preview Grid -->
+            <div style="flex: 1.5; display: flex; flex-direction: column;">
+                <h5 style="margin-bottom: 8px; color: var(--color-neutral-700);">Live Preview Grid</h5>
+                <div
+                    style="flex: 1; border: 1px solid var(--color-neutral-300); border-radius: 6px; overflow: auto; background: var(--color-neutral-50); position: relative;">
+                    <!-- We will draw a CSS grid representing Excel cells -->
+                    <div id="live-excel-records-preview"
+                        style="display: grid; grid-template-columns: 40px repeat(10, minmax(60px, 1fr)); gap: 1px; background: var(--color-neutral-300); padding-top: 1px; padding-left: 1px; font-size: 0.8em;">
+                        <!-- Top Left Corner -->
+                        <div style="background: var(--color-neutral-200);"></div>
+                        <!-- Column Headers A-J -->
+                        <div class="excel-preview-header-cell">A</div>
+                        <div class="excel-preview-header-cell">B</div>
+                        <div class="excel-preview-header-cell">C</div>
+                        <div class="excel-preview-header-cell">D</div>
+                        <div class="excel-preview-header-cell">E</div>
+                        <div class="excel-preview-header-cell">F</div>
+                        <div class="excel-preview-header-cell">G</div>
+                        <div class="excel-preview-header-cell">H</div>
+                        <div class="excel-preview-header-cell">I</div>
+                        <div class="excel-preview-header-cell">J</div>
+                        <!-- Rows 1 to 10 injected via JS -->
+                    </div>
+                </div>
+                <div
+                    style="font-size: 0.8em; color: var(--color-neutral-500); margin-top: 8px; display: flex; justify-content: space-between;">
+                    <span id="export-records-validation-msg"
+                        style="color: var(--color-danger-text); font-weight: 500;"></span>
+                    <span>*Data will be filtered by active Records Search</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions" style="margin-top: 24px; justify-content: flex-end;">
+            <button type="submit" class="btn-primary" id="btn-confirm-records-export">Generate Excel</button>
+            <button type="button" class="btn-secondary modal-close" id="btn-cancel-records-export">Cancel</button>
+        </div>
+    </form>
+</dialog>
+
+<style>
+    .excel-preview-header-cell {
+        background: var(--color-neutral-200);
+        text-align: center;
+        font-weight: bold;
+        padding: 4px;
+    }
+</style>

@@ -1,0 +1,416 @@
+<div class="analytics-view">
+    <a href="#analytics-results-heading" class="skip-link">Skip to Results</a>
+
+    <header class="analytics-hero">
+        <div class="analytics-hero-copy">
+            <p class="analytics-eyebrow">Federation Analytics</p>
+            <h1>Understand your PWD population and services</h1>
+            <p>Explore current membership, service activity, and filtered results with clear definitions behind every number.</p>
+        </div>
+        <div class="analytics-hero-badge" aria-label="Analytics status">
+            <span class="analytics-hero-badge-dot" aria-hidden="true"></span>
+            <span>Analytics workspace</span>
+        </div>
+    </header>
+
+    <section class="analytics-mode-region" aria-labelledby="analytics-mode-heading">
+        <div class="analytics-section-heading">
+            <div>
+                <p class="analytics-section-kicker">Analysis area</p>
+                <h2 id="analytics-mode-heading">What would you like to understand?</h2>
+            </div>
+            <p class="analytics-section-helper">Choose the type of information you want to explore.</p>
+        </div>
+
+        <div class="analytics-mode-switch" role="radiogroup" aria-labelledby="analytics-mode-heading">
+            <label class="analytics-mode-option">
+                <input type="radio" name="analytics-area" value="Everyone" data-analytics-subject="Everyone" checked>
+                <span class="analytics-mode-button">
+                    <span class="analytics-mode-icon" aria-hidden="true">◉</span>
+                    <span>
+                        <strong>People</strong>
+                        <small>Population and member characteristics</small>
+                    </span>
+                </span>
+            </label>
+            <label class="analytics-mode-option">
+                <input type="radio" name="analytics-area" value="Service" data-analytics-subject="Service">
+                <span class="analytics-mode-button">
+                    <span class="analytics-mode-icon" aria-hidden="true">▦</span>
+                    <span>
+                        <strong>Services</strong>
+                        <small>Program participation and service activity</small>
+                    </span>
+                </span>
+            </label>
+        </div>
+    </section>
+
+    <!-- FILTERS REGION: progressive disclosure with a predictable Scope → Refine → Analyze order. -->
+    <section class="filters-region lane" id="analytics-sidecar" role="region" aria-labelledby="analytics-filters-heading">
+        <div class="filters-heading-row">
+            <div class="filters-heading-copy">
+                <p class="analytics-section-kicker">Refine your view</p>
+                <h2 class="filters-heading" id="analytics-filters-heading">Filters</h2>
+                <p id="analytics-filter-summary" class="filters-summary-text">No additional filters applied.</p>
+            </div>
+            <div class="filters-heading-actions">
+                <span id="analytics-filter-count" class="filter-count-badge" aria-label="No additional filters applied">0 applied</span>
+                <button type="button" id="filters-toggle" class="filters-toggle-btn" aria-expanded="true" aria-controls="filters-panel-wrapper">
+                    <span class="filters-toggle-icon" aria-hidden="true"></span>
+                    <span class="filters-toggle-label">Hide filters</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="filters-panel-wrapper" id="filters-panel-wrapper">
+            <div class="filters-panel-inner">
+                <form id="analytics-filters" class="dashboard-controls" aria-label="Report Parameters">
+                    <select id="filter-subject" name="subject" class="analytics-subject-source" aria-hidden="true" tabindex="-1">
+                        <option value="Everyone">Everyone in the Database</option>
+                        <option value="Service">People Who Received a Service...</option>
+                    </select>
+
+                    <section class="filter-section filter-section-service" id="filter-service-section" aria-labelledby="filter-service-heading">
+                        <div class="filter-section-heading">
+                            <div>
+                                <p class="filter-section-kicker">Optional</p>
+                                <h3 id="filter-service-heading">Service scope</h3>
+                            </div>
+                            <p>Appears when you analyze services.</p>
+                        </div>
+                        <div class="filter-grid filter-grid-service">
+                            <div class="control-item" id="group-program" style="display: none;">
+                                <label for="filter-program">Program</label>
+                                <select id="filter-program" name="program_id">
+                                    <option value="All">All Programs</option>
+                                </select>
+                            </div>
+                            <div class="control-item" id="group-time-period" style="display: none;">
+                                <label for="filter-time-period">Time Period</label>
+                                <select id="filter-time-period" name="time_period"></select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="filter-section" aria-labelledby="filter-population-heading">
+                        <div class="filter-section-heading">
+                            <div>
+                                <p class="filter-section-kicker">Optional</p>
+                                <h3 id="filter-population-heading">Population filters</h3>
+                            </div>
+                            <p>Narrow the people included in the analysis.</p>
+                        </div>
+                        <div class="filter-grid">
+                            <div class="control-item">
+                                <label for="filter-barangay">Barangay</label>
+                                <select id="filter-barangay" name="barangay">
+                                    <option value="All">All Barangays</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label for="filter-sex">Sex</label>
+                                <select id="filter-sex" name="sex">
+                                    <option value="All">All Sexes</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label for="filter-disability">Disability</label>
+                                <select id="filter-disability" name="disability">
+                                    <option value="All">All Disability Types</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label for="filter-skill">Skill</label>
+                                <select id="filter-skill" name="skill">
+                                    <option value="All">All Skills</option>
+                                </select>
+                                <label class="checkbox-inline" for="filter-unskilled">
+                                    <input type="checkbox" id="filter-unskilled" name="include_unskilled" checked>
+                                    <span>Include people with no recorded skills</span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <label for="filter-age">Age Segment</label>
+                                <select id="filter-age" name="age_segment">
+                                    <option value="All Ages">All Ages</option>
+                                    <option value="Foundational">Foundational (0-5)</option>
+                                    <option value="School-Age">School-Age (6-17)</option>
+                                    <option value="Workforce">Workforce (18-59)</option>
+                                    <option value="Seniors">Seniors (60+)</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label for="filter-voter">Voter Status</label>
+                                <select id="filter-voter" name="voter">
+                                    <option value="All">All Voter Statuses</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label for="filter-civil-status">Civil Status</label>
+                                <select id="filter-civil-status" name="civil_status">
+                                    <option value="All">All Statuses</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="filter-section filter-section-analysis" aria-labelledby="filter-analysis-heading">
+                        <div class="filter-section-heading">
+                            <div>
+                                <p class="filter-section-kicker">Step 2</p>
+                                <h3 id="filter-analysis-heading">Choose how to group results</h3>
+                            </div>
+                            <p>This controls the main comparison shown below.</p>
+                        </div>
+                        <div class="analysis-pivot-row">
+                            <label for="filter-pivot">Group results by</label>
+                            <select id="filter-pivot" name="pivot">
+                                <option value="Barangay">Barangay</option>
+                                <option value="Sex">Sex</option>
+                                <option value="Civil Status">Civil Status</option>
+                                <option value="Disability Type">Disability Type</option>
+                                <option value="Age Segments (Strict)">Age Segments (Strict)</option>
+                                <option value="Education Level">Education Level</option>
+                                <option value="Skill">Livelihood Skill</option>
+                                <option value="Voter Status">Voter Status</option>
+                                <option value="Workforce Segments (PSA)">Workforce Segments (PSA)</option>
+                                <option value="Year (Growth Trend)" class="svc-pivot" style="display:none;">Year (Growth Trend)</option>
+                                <option value="Month (Seasonality)" class="svc-pivot" style="display:none;">Month (Seasonality)</option>
+                                <option value="Day of Week (Operational)" class="svc-pivot" style="display:none;">Day of Week (Operational)</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <div class="control-actions filter-action-bar">
+                        <div>
+                            <p class="filter-action-note">Your selections stay here until you generate or reset the report.</p>
+                        </div>
+                        <div class="filter-action-buttons">
+                            <button type="button" id="btn-reset-filters" class="btn-outline" aria-label="Reset all filters to default">Reset</button>
+                            <button type="submit" id="btn-generate-report" class="btn-primary" aria-label="Generate and view report based on selected filters">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-bar-chart"></use></svg>
+                                Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-region lane" id="analytics-fence" role="region" aria-label="Analytics results" tabindex="0">
+        <div class="results-heading-row">
+            <div>
+                <p class="analytics-section-kicker">Current result</p>
+                <h2 id="analytics-results-heading" tabindex="-1">Results</h2>
+            </div>
+            <button type="button" id="btn-back-to-filters" class="btn-outline">Back to Filters</button>
+        </div>
+
+        <p id="analytics-status" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
+
+        <div class="analytics-scope-summary" aria-label="Current analysis scope">
+            <div class="scope-summary-main">
+                <span class="scope-summary-label">Current scope</span>
+                <strong id="analytics-scope-title">Current members</strong>
+                <span id="analytics-scope-description">Use the filters above to define the population you want to review.</span>
+            </div>
+            <div class="scope-summary-count">
+                <strong id="stat-n-scope">—</strong>
+                <span>people in scope</span>
+            </div>
+        </div>
+
+        <div class="stat-strip" aria-label="Analysis summary">
+            <article class="stat-card stat-card-primary" id="stat-card-n">
+                <div class="stat-card-topline">
+                    <span class="stat-card-icon" aria-hidden="true">N</span>
+                    <span class="stat-card-label">Population</span>
+                </div>
+                <strong id="stat-n">—</strong>
+                <small id="stat-n-help">Unique people in the selected analytical scope</small>
+            </article>
+            <article class="stat-card stat-card-metric" id="stat-card-metric">
+                <div class="stat-card-topline">
+                    <span class="stat-card-icon" aria-hidden="true">↗</span>
+                    <span class="stat-card-label" id="stat-visualized-label">Result total</span>
+                </div>
+                <strong id="stat-visualized">—</strong>
+                <small id="stat-visualized-help">Defined by the selected analytical metric</small>
+            </article>
+            <article class="stat-card stat-card-validation" id="stat-card-validation">
+                <div class="stat-card-topline">
+                    <span class="stat-card-icon stat-card-icon-check" aria-hidden="true">✓</span>
+                    <span class="stat-card-label">Verification</span>
+                </div>
+                <strong id="stat-verified">Pending</strong>
+                <small id="stat-validation-help">Reconciliation status from the analytics engine</small>
+            </article>
+        </div>
+
+        <div class="chart-header">
+            <div>
+                <p class="analytics-section-kicker">Primary analysis</p>
+                <h3 id="chart-main-title">Live View: Everyone</h3>
+                <p id="chart-subtitle" class="text-muted">Choose filters and generate a report to populate this view.</p>
+            </div>
+            <div class="chart-actions">
+                <button id="btn-toggle-view" class="btn-outline" aria-pressed="false" aria-label="View as Table — currently showing chart">View as Table</button>
+                <label class="chart-orientation-control" for="chart-orientation">
+                    <span>Chart orientation</span>
+                    <select id="chart-orientation" class="form-control" aria-describedby="chart-orientation-help">
+                        <option value="auto" selected>Automatic</option>
+                        <option value="vertical">Vertical bars</option>
+                        <option value="horizontal">Horizontal bars</option>
+                    </select>
+                    <span id="chart-orientation-help" class="sr-only">Automatic chooses the clearest bar orientation based on the selected grouping and result labels.</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="action-hint" aria-hidden="true">
+            <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg>
+            Select a result to inspect its supporting records.
+        </div>
+
+        <p id="chart-insight-line" class="analytics-insight-line"></p>
+
+        <section class="analytics-visual-frame" aria-labelledby="chart-main-title">
+            <div class="analytics-visual-toolbar">
+                <div class="analytics-visual-heading">
+                    <h4 id="analytics-visual-heading">Visual breakdown</h4>
+                    <p id="analytics-visual-description">Each interactive result can be opened for supporting records.</p>
+                </div>
+                <div class="analytics-visual-meta" aria-label="Visualization meaning">
+                    <span id="analytics-unit-badge" class="analytics-unit-badge">Unit: pending</span>
+                    <span id="analytics-overlap-badge" class="analytics-overlap-badge" hidden>Categories may overlap</span>
+                </div>
+            </div>
+            <div class="analytics-chart-shell">
+                <div class="custom-chart-container" id="chart-canvas" aria-live="off" aria-busy="false" role="group" aria-labelledby="chart-main-title" aria-describedby="chart-subtitle chart-insight-line analytics-visual-description">
+            <div class="empty-state">
+                <p aria-hidden="true" class="empty-state-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg></p>
+                <p>Choose your analysis filters and generate a report.</p>
+            </div>
+                </div>
+            </div>
+            <div class="analytics-chart-footer">
+                <span id="analytics-chart-footer-text">Values are supplied by the analytics engine.</span>
+                <span>Tip: select a bar to inspect its supporting records.</span>
+            </div>
+        </section>
+
+        <section class="analytics-table-shell" id="table-canvas" aria-live="off" aria-busy="false" style="display: none;">
+            <div class="analytics-table-toolbar">
+                <div><h4 id="analytics-table-heading">Detailed breakdown</h4><p id="analytics-table-description">The same results shown in chart form, with exact values and actions.</p></div>
+            </div>
+            <div class="analytics-table-scroll">
+                <div class="empty-state">
+                    <p aria-hidden="true" class="empty-state-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg></p>
+                    <p>Choose your analysis filters and generate a report.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="analytics-methodology-card" aria-labelledby="analytics-methodology-heading">
+            <div class="analytics-methodology-card-copy">
+                <p class="analytics-section-kicker">Transparency</p>
+                <h4 id="analytics-methodology-heading">How this result was calculated</h4>
+                <p id="analytics-methodology-definition">Run a report to see what is being counted, what the percentage means, and how the result was checked.</p>
+            </div>
+            <button type="button" class="btn-outline" id="btn-open-analytics-methodology" aria-haspopup="dialog">View methodology</button>
+        </section>
+
+        <dialog id="analytics-methodology-modal" class="accessible-modal analytics-methodology-modal" aria-labelledby="analytics-methodology-modal-title" aria-describedby="analytics-methodology-modal-summary">
+            <div class="modal-content">
+                <header class="modal-header">
+                    <h2 id="analytics-methodology-modal-title">Analytics Methodology</h2>
+                    <button type="button" class="btn-close" id="btn-close-analytics-methodology" aria-label="Close Methodology">&times;</button>
+                </header>
+                <div class="modal-body">
+                    <p id="analytics-methodology-modal-summary" class="sr-only">Detailed explanation of how the current Analytics result is defined and validated.</p>
+                    <section aria-labelledby="analytics-methodology-simple-heading">
+                        <h3 id="analytics-methodology-simple-heading">How to read this result</h3>
+                        <p id="analytics-methodology-definition-modal">Generate a report to see the current result definition.</p>
+                        <dl class="analytics-methodology-facts" id="analytics-methodology-simple-facts"></dl>
+                    </section>
+                    <details class="analytics-methodology-technical">
+                        <summary>View technical calculation details</summary>
+                        <div class="analytics-methodology-technical-body">
+                            <section aria-labelledby="methodology-technical-definition-heading">
+                                <h4 id="methodology-technical-definition-heading">Metric definition</h4>
+                                <dl class="analytics-methodology-facts" id="analytics-methodology-technical-definition-facts"></dl>
+                            </section>
+                            <section aria-labelledby="methodology-technical-calculation-heading">
+                                <h4 id="methodology-technical-calculation-heading">Calculation and population</h4>
+                                <dl class="analytics-methodology-facts" id="analytics-methodology-technical-calculation-facts"></dl>
+                            </section>
+                            <section aria-labelledby="methodology-technical-controls-heading">
+                                <h4 id="methodology-technical-controls-heading">Controls and validation</h4>
+                                <dl class="analytics-methodology-facts" id="analytics-methodology-technical-controls-facts"></dl>
+                            </section>
+                        </div>
+                    </details>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btn-close-analytics-methodology-bottom" aria-label="Close this dialog">Close</button>
+                </footer>
+            </div>
+        </dialog>
+
+        <details class="analytics-data-quality">
+            <summary>Data quality and source checks</summary>
+            <div class="analytics-data-quality-body" id="analytics-data-quality-content">
+                <p>Data quality indicators will appear here when a report is generated.</p>
+            </div>
+        </details>
+    </section>
+</div>
+
+<!-- Accessible Drill-Down Modal -->
+<dialog id="drilldown-modal" aria-labelledby="drilldown-title" aria-describedby="drilldown-summary" class="accessible-modal">
+    <div class="modal-content">
+        <header class="modal-header">
+            <div class="drilldown-title-group">
+                <p class="modal-kicker">Supporting records</p>
+                <h2 id="drilldown-title">Drilldown Results</h2>
+            </div>
+            <button id="btn-close-drilldown" class="btn-close" aria-label="Close Drilldown">
+                &times;
+            </button>
+        </header>
+        <div class="modal-body">
+            <form class="drilldown-search-row" id="drilldown-search-row" hidden novalidate>
+                <label for="drilldown-search">Search people</label>
+                <div class="drilldown-search-controls">
+                    <input type="search" id="drilldown-search" class="form-control" placeholder="Search by first name, last name, full name, or barangay"
+                        aria-describedby="drilldown-search-help" autocomplete="off">
+                    <button type="submit" class="btn-secondary" id="btn-drilldown-search">Search</button>
+                </div>
+                <p id="drilldown-search-help" class="sr-only">Search only within the people represented by this result. Press Enter or select Search to apply.</p>
+                <p id="drilldown-result-count" class="drilldown-result-count" aria-live="polite">—</p>
+            </form>
+            <div id="drilldown-metric-summary" class="drilldown-metric-summary" aria-label="Drilldown metric summary">
+                <div class="drilldown-metric-primary">
+                    <span class="drilldown-metric-label" id="drilldown-count-label">Results</span>
+                    <strong id="drilldown-count">—</strong>
+                </div>
+                <div class="drilldown-metric-secondary" id="drilldown-unique-people-block" hidden>
+                    <span class="drilldown-metric-label">Unique people represented</span>
+                    <strong id="drilldown-unique-people">—</strong>
+                </div>
+            </div>
+            <p id="drilldown-definition" class="drilldown-definition">The supporting records follow the metric used by the selected result.</p>
+            <p id="drilldown-summary" class="drilldown-summary" role="status" aria-live="polite">Loading records...</p>
+            <div id="drilldown-list" class="drilldown-table-wrap" aria-labelledby="drilldown-title" aria-describedby="drilldown-summary drilldown-definition">
+                <!-- Accessible data table injected here -->
+            </div>
+        </div>
+        <footer class="modal-footer drilldown-modal-footer">
+            <button id="btn-close-drilldown-bottom" class="btn-secondary" aria-label="Close Drilldown">Close</button>
+        </footer>
+    </div>
+</dialog>

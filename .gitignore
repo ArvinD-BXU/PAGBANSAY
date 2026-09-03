@@ -1,0 +1,18 @@
+# Virtual Environment (Dependency Box)
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temp exports
+temp_exports/
+
+# User preferences
+user_preferences.json
+
+# Calculation Logic testing scripts
+test/
+
+# Some Records
+"Marked Downs/"

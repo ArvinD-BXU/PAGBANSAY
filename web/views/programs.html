@@ -1,0 +1,895 @@
+<div class="programs-view">
+    <div class="page-header" style="padding-bottom: var(--spacing-md); margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-border); flex-shrink: 0; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+            <h1 style="margin: 0; font-size: var(--font-size-h1, 1.75rem); color: var(--color-text-header);">Programs & Services</h1>
+            <p style="margin: 4px 0 0 0; color: var(--color-label-gray, var(--color-neutral-500));">Manage community programs, track activities, and monitor attendance.</p>
+        </div>
+        <button id="btn-new-program" class="btn-primary" aria-haspopup="dialog" aria-controls="modal-new-program">
+            + New Program
+        </button>
+    </div>
+
+    <div class="lanes-container"
+        style="display: flex; gap: var(--spacing-md); height: 75vh; width: 100%; overflow: hidden;">
+        <!-- Lane 1: Programs -->
+        <section class="lane card" id="lane-programs" tabindex="0"
+            aria-label="Programs List, press Up/Down to select, F6 to move to Sessions"
+            style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; min-width: 0;">
+            <div class="flex-between" style="margin-bottom: 8px;">
+                <h4 style="margin: 0; border: none; padding: 0;">Programs</h4>
+            </div>
+            <div class="action-hint" aria-hidden="true" style="margin-bottom: 12px; font-size: 0.8rem; padding: 6px;">
+                <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> Click to select. Double-click for bio. (Scroll to see more)
+            </div>
+            <div class="input-group" style="margin-bottom: 12px;">
+                <input type="text" id="prog-search" class="form-control" placeholder="Search programs..."
+                    aria-label="Search Programs" aria-controls="programs-list" aria-autocomplete="list">
+            </div>
+            <div id="programs-list" role="listbox" style="flex: 1; overflow-y: auto;">
+                <!-- JS Inject -->
+            </div>
+        </section>
+
+        <!-- Lane 2: Sessions -->
+        <section class="lane card" id="lane-sessions" tabindex="0"
+            aria-label="Sessions List, press Up/Down to select, Shift+F6 to jump back, F6 for Attendees"
+            style="flex: 1; overflow-y: auto; min-width: 0;">
+            <div class="flex-between" style="margin-bottom: 12px;">
+                <h4>Sessions</h4>
+                <div style="display: flex; gap: 6px;">
+                    <select id="filter-session-year" class="form-control"
+                        style="padding: 2px 6px; font-size: 0.85em; height: auto;" aria-label="Filter by Year">
+                        <option value="all">All Years</option>
+                    </select>
+                    <button id="btn-new-session" class="btn-outline" disabled>Add Session</button>
+                </div>
+            </div>
+            <div class="action-hint" aria-hidden="true" style="margin-bottom: 8px; font-size: 0.8rem; padding: 6px;">
+                <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> Click to see attendees. Right-click for options.
+            </div>
+            <div id="sessions-list" role="listbox" style="flex: 1; overflow-y: auto;">
+                <!-- JS Inject -->
+            </div>
+        </section>
+
+        <!-- Lane 3: Attendees -->
+        <section class="lane card" id="lane-attendees" tabindex="0"
+            aria-label="Attendees List, press Shift+F6 to jump back to Sessions"
+            style="flex: 1; overflow-y: auto; min-width: 0;">
+            <div class="flex-between" id="attendees-header" style="margin-bottom: 12px;">
+                <h4>Attendees</h4>
+                <button id="btn-add-attendance" class="btn-outline" disabled>Add Attendee</button>
+            </div>
+            <div class="action-hint" aria-hidden="true" style="margin-bottom: 8px; font-size: 0.8rem; padding: 6px;">
+                <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> Right-click attendee for profile or removal.
+            </div>
+            <ul class="list-group" id="attendees-list" role="listbox">
+                <!-- JS Inject -->
+            </ul>
+        </section>
+    </div>
+
+    <!-- ARIA Modal Dialog for New Program (Hidden by default) -->
+    <dialog id="modal-new-program" class="modal card" aria-labelledby="modal-title">
+        <h4 id="modal-title">Create Program</h4>
+        <form id="form-new-program">
+            <div class="input-group">
+                <label for="prog_name">Program Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="prog_name" name="name" required aria-required="true" class="form-control">
+            </div>
+
+            <div class="grid-2col">
+                <div class="input-group">
+                    <label for="prog_category">Category</label>
+                    <input type="text" id="prog_category" name="category" class="form-control"
+                        placeholder="e.g. General, Social/Cultural">
+                </div>
+                <div class="input-group">
+                    <label for="prog_label">Participant Label</label>
+                    <input type="text" id="prog_label" name="participant_label" class="form-control"
+                        placeholder="e.g. Member, Applicant, Student">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="prog_purpose">Purpose</label>
+                <textarea id="prog_purpose" name="purpose" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="grid-2col">
+                <div class="input-group">
+                    <label for="prog_funding">Funding Source</label>
+                    <input type="text" id="prog_funding" name="funding" class="form-control">
+                </div>
+                <div class="input-group">
+                    <label for="prog_skin">Enrollment Skin (Color Theme)</label>
+                    <select id="prog_skin" name="skin" class="form-control">
+                        <option value="">(Randomized)</option>
+                        <option value="Sky Blue">Sky Blue</option>
+                        <option value="Emerald">Emerald</option>
+                        <option value="Sunset">Sunset</option>
+                        <option value="Amethyst">Amethyst</option>
+                        <option value="Coral">Coral</option>
+                        <option value="Slate">Slate</option>
+                        <option value="Spring Blossom">Spring Blossom</option>
+                        <option value="Summer Heat">Summer Heat</option>
+                        <option value="Autumn Gold">Autumn Gold</option>
+                        <option value="Winter Frost">Winter Frost</option>
+                        <option value="Midnight Bloom">Midnight Bloom</option>
+                        <option value="Ocean Deep">Ocean Deep</option>
+                        <option value="Forrest Rain">Forrest Rain</option>
+                        <option value="Desert Sand">Desert Sand</option>
+                        <option value="Neon Ghost">Neon Ghost</option>
+                        <option value="Cyberpunk">Cyberpunk</option>
+                        <option value="Royal Velvet">Royal Velvet</option>
+                        <option value="Imperial Jade">Imperial Jade</option>
+                        <option value="Rustic Oak">Rustic Oak</option>
+                        <option value="Metallic Steel">Metallic Steel</option>
+                        <option value="Rose Quartz">Rose Quartz</option>
+                        <option value="Midnight Obsidian">Midnight Obsidian</option>
+                        <option value="Golden Hour">Golden Hour</option>
+                        <option value="Lavender Mist">Lavender Mist</option>
+                        <option value="Mint Breeze">Mint Breeze</option>
+                        <option value="Sunset Glow">Sunset Glow</option>
+                        <option value="Northern Lights">Northern Lights</option>
+                        <option value="Cherry Blossom">Cherry Blossom</option>
+                        <option value="Matcha Tea">Matcha Tea</option>
+                        <option value="Coffee Bean">Coffee Bean</option>
+                        <option value="Galaxy Dust">Galaxy Dust</option>
+                        <option value="Electric Lime">Electric Lime</option>
+                        <option value="Bubblegum">Bubblegum</option>
+                        <option value="Vintage Sepia">Vintage Sepia</option>
+                        <option value="Modern Slate">Modern Slate</option>
+                        <option value="Deep Crimson">Deep Crimson</option>
+                        <option value="Tropical Island">Tropical Island</option>
+                        <option value="Arctic Tundra">Arctic Tundra</option>
+                        <option value="Mediterranean">Mediterranean</option>
+                        <option value="Savannah">Savannah</option>
+                        <option value="Sakura">Sakura</option>
+                        <option value="Fire & Ice">Fire & Ice</option>
+                        <option value="Earth & Sky">Earth & Sky</option>
+                        <option value="Stardust">Stardust</option>
+                        <option value="Copper Mine">Copper Mine</option>
+                        <option value="Moonstone">Moonstone</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="input-group">
+                    <label for="prog_initiators">Initiators</label>
+                    <input type="text" id="prog_initiators" name="initiators" class="form-control">
+                </div>
+                <div class="input-group">
+                    <label for="prog_organizers">Organizers</label>
+                    <input type="text" id="prog_organizers" name="organizers" class="form-control">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="prog_remarks">Remarks</label>
+                <input type="text" id="prog_remarks" name="remarks" class="form-control">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Save Program</button>
+                <button type="button" class="btn-secondary modal-close">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Context Menu for Sessions -->
+    <dialog id="modal-session-menu" class="modal card" aria-labelledby="session-menu-title" style="max-width: 330px;">
+        <h4 id="session-menu-title">Activity Options</h4>
+        <input type="hidden" id="ctx-session-id">
+        <div class="dialog-menu-stack">
+            <button type="button" class="btn-primary w-full" id="btn-ctx-session-bio">View Activity Bio</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-session-edit">Edit Activity Details</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-session-add-participants">Add Participants
+                (Batch)</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-session-duplicate">Duplicate Entry</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-change-date"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Change Date</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-session-export"
+                style="border-color: var(--color-success); color: var(--color-success-text);"><svg class="icon" aria-hidden="true"><use href="#icon-bar-chart"></use></svg> Export Session Data</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-void"
+                style="color: var(--color-danger-text); border-color: var(--color-danger);">Void Activity Entry</button>
+        </div>
+        <div class="form-actions form-actions--end">
+            <button type="button" class="btn-secondary modal-close">Close</button>
+        </div>
+    </dialog>
+
+    <!-- Context Menu for Attendees -->
+    <dialog id="modal-attendee-menu" class="modal card" aria-labelledby="attendee-menu-title" style="max-width: 320px;">
+        <h4 id="attendee-menu-title">Participant Options</h4>
+        <input type="hidden" id="ctx-att-id">
+        <input type="hidden" id="ctx-att-pwd">
+        <div class="dialog-menu-stack">
+            <button type="button" class="btn-primary w-full" id="btn-ctx-att-view-profile">View Profile (Member
+                360)</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-att-copy-contact">Copy Contact Info to
+                Clipboard</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-att-remove"
+                style="color: var(--color-danger-text); border-color: var(--color-danger);">Remove from Activity</button>
+        </div>
+        <div class="form-actions form-actions--end">
+            <button type="button" class="btn-secondary modal-close">Close</button>
+        </div>
+    </dialog>
+
+    <!-- Void Session Reason Dialog -->
+    <dialog id="modal-void-reason" class="modal card" aria-labelledby="void-title" style="max-width: 400px;">
+        <h4 id="void-title" style="color: var(--color-danger-text); margin-top: 0;"><svg class="icon" aria-hidden="true"><use href="#icon-warning"></use></svg> Void Activity Entry</h4>
+        <p style="color: var(--color-neutral-600); margin-bottom: 16px;">This will soft-delete the activity entry and hide it from the
+            list. Please state your reason for the audit trail.</p>
+        <form id="form-void-session">
+            <div class="input-group">
+                <label for="void_rsn">Reason for Voiding <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="void_rsn" class="form-control" rows="3" required aria-required="true"
+                    placeholder="e.g. Duplicate entry, Incorrect date, Cancelled activity..."></textarea>
+            </div>
+            <div class="form-actions form-actions--tight">
+                <button type="submit" class="btn-primary"
+                    style="background: var(--color-danger); border-color: var(--color-danger);">Confirm Void</button>
+                <button type="button" class="btn-secondary modal-close">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Remove Participant Reason Dialog -->
+    <dialog id="modal-remove-att-reason" class="modal card" aria-labelledby="remove-att-title"
+        style="max-width: 400px;">
+        <h4 id="remove-att-title" style="color: var(--color-danger-text); margin-top: 0;">Removed from Activity</h4>
+        <p style="color: var(--color-neutral-600); margin-bottom: 16px;">This will remove the person from this activity roster. Please
+            state your reason for the audit trail.</p>
+        <form id="form-remove-att">
+            <input type="hidden" id="remove_att_pwd_id">
+            <input type="hidden" id="remove_att_session_id">
+
+            <div class="input-group">
+                <label for="remove_att_rsn">Reason for Removal <span class="required"
+                        aria-hidden="true">*</span></label>
+                <textarea id="remove_att_rsn" class="form-control" rows="3" required aria-required="true"
+                    placeholder="e.g. Added by mistake, did not attend, duplicate ..."></textarea>
+            </div>
+            <div class="form-actions form-actions--tight">
+                <button type="submit" class="btn-primary"
+                    style="background: var(--color-danger); border-color: var(--color-danger);">Confirm Removal</button>
+                <button type="button" class="btn-secondary modal-close">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Add Individual Attendee Dialog -->
+    <dialog id="modal-add-attendee" class="modal card" aria-labelledby="add-attendee-title" style="max-width: 420px;">
+        <h4 id="add-attendee-title" style="color: var(--color-text-header); margin-top: 0;">+ Add Person to Activity
+        </h4>
+        <p style="color: var(--color-text-body); margin-bottom: 16px;">Select an existing member to add to this
+            activity's attendance roster.</p>
+        <form id="form-add-attendee">
+            <div class="input-group">
+                <label for="single_attendee_id">Member <span class="required" aria-hidden="true">*</span></label>
+                <select id="single_attendee_id" class="form-control" required aria-required="true">
+                    <option value="">-- Select Member --</option>
+                </select>
+            </div>
+            <div class="form-actions form-actions--tight">
+                <button type="submit" class="btn-primary">Add to Roster</button>
+                <button type="button" class="btn-secondary modal-close">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Change Activity Date Dialog -->
+    <dialog id="modal-change-date" class="modal card" aria-labelledby="change-date-title" style="max-width: 400px;">
+        <h4 id="change-date-title" style="color: var(--color-text-header); margin-top: 0;"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Change Activity Date
+        </h4>
+        <form id="form-change-date">
+            <input type="hidden" id="change_date_desc">
+            <input type="hidden" id="change_date_title">
+            <input type="hidden" id="change_date_location">
+            <div class="input-group">
+                <label for="new_date">New Date <span class="required" aria-hidden="true">*</span></label>
+                <input type="date" id="new_date" class="form-control" required aria-required="true">
+            </div>
+            <div class="input-group">
+                <label for="change_rsn">Reason for Change <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="change_rsn" class="form-control" rows="2" required aria-required="true"
+                    placeholder="e.g. Rescheduled due to weather..."></textarea>
+            </div>
+            <div class="form-actions form-actions--tight">
+                <button type="submit" class="btn-primary">Confirm Change</button>
+                <button type="button" class="btn-secondary modal-close">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <dialog id="modal-session-bio" class="modal card" aria-labelledby="session-bio-title"
+        style="max-width: 600px; width: 100%;">
+        <div class="flex-between">
+            <h4 id="session-bio-title">Activity Bio</h4>
+            <button type="button" id="btn-session-bio-print" class="btn-outline" aria-label="Print Bio"><svg class="icon" aria-hidden="true"><use href="#icon-printer"></use></svg>
+                Print</button>
+        </div>
+        <div id="print-area-session-bio" style="margin-top: 16px;">
+            <div style="border-bottom: 2px solid var(--color-neutral-200); padding-bottom: 12px; margin-bottom: 16px;">
+                <h2 id="sbio-title" style="margin: 0; color: var(--color-neutral-900);"></h2>
+                <p id="sbio-program-name" style="margin: 4px 0 0 0; color: var(--color-neutral-500); font-weight: 500;"></p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                <div><strong><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Date:</strong> <span id="sbio-date"></span></div>
+                <div><strong><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg> Location:</strong> <span id="sbio-location"></span></div>
+                <div><strong><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg> Encoded By:</strong> <span id="sbio-encoder"></span></div>
+                <div><strong><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg> Total Attendees:</strong> <span id="sbio-total-att"></span></div>
+            </div>
+            <div style="margin-bottom: 16px;">
+                <strong><svg class="icon" aria-hidden="true"><use href="#icon-notes"></use></svg> Notes / Highlights / Remarks:</strong>
+                <p id="sbio-remarks"
+                    style="margin: 4px 0 0 0; color: var(--color-neutral-600); font-style: italic; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; overflow-y: auto; max-height: 150px; display: block;">
+                </p>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <strong><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Participant Roster:</strong>
+                <ul id="sbio-attendees"
+                    style="margin: 8px 0 0 0; padding-left: 20px; color: var(--color-neutral-600); font-size: 0.9em; max-height: 200px; overflow-y: auto;">
+                </ul>
+            </div>
+        </div>
+        <div class="form-actions form-actions--end form-actions--lg">
+            <button type="button" class="btn-secondary modal-close">Close</button>
+        </div>
+    </dialog>
+
+    <!-- Context Menu for Programs (Lane 1) -->
+    <dialog id="modal-program-menu" class="modal card" aria-labelledby="program-menu-title" style="max-width: 320px;">
+        <h4 id="program-menu-title">Program Options</h4>
+        <input type="hidden" id="ctx-program-id">
+        <div class="dialog-menu-stack">
+            <button type="button" class="btn-primary w-full" id="btn-ctx-prog-new-session">+ Add Activity
+                Entry/Session</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-prog-bio">View Program Bio</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-prog-edit">Edit/Update Program</button>
+            <button type="button" class="btn-outline w-full" id="btn-ctx-prog-print">Print Program Bio</button>
+        </div>
+        <div class="form-actions form-actions--end">
+            <button type="button" class="btn-secondary modal-close">Close</button>
+        </div>
+    </dialog>
+
+    <!-- Program Bio Dialog -->
+    <dialog id="modal-program-bio" class="modal card" aria-labelledby="bio-title"
+        style="max-width: 600px; width: 100%;">
+        <div class="flex-between">
+            <h4 id="bio-title">Program Bio</h4>
+            <button type="button" id="btn-bio-print" class="btn-outline" aria-label="Print Bio"><svg class="icon" aria-hidden="true"><use href="#icon-printer"></use></svg> Print</button>
+        </div>
+        <div id="print-area-bio" style="margin-top: 16px;">
+            <div
+                style="display: flex; gap: 16px; border-bottom: 2px solid var(--color-neutral-200); padding-bottom: 12px; margin-bottom: 16px;">
+                <div id="bio-skin-swatch" class="envelope-card"
+                    style="width: 60px; height: 60px; border-radius: 8px; margin: 0; padding: 0; min-width: 60px; min-height: 60px;">
+                </div>
+                <div>
+                    <h2 id="bio-name" style="margin: 0; color: var(--color-neutral-900);"></h2>
+                    <p id="bio-category" style="margin: 4px 0 0 0; color: var(--color-neutral-500);"></p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                <div><strong><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg> Participants:</strong> <span id="bio-label"></span></div>
+                <div><strong><svg class="icon" aria-hidden="true"><use href="#icon-funding"></use></svg> Funding:</strong> <span id="bio-funding"></span></div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <strong><svg class="icon" aria-hidden="true"><use href="#icon-target"></use></svg> Purpose:</strong>
+                <p id="bio-purpose" style="margin: 4px 0 0 0; color: var(--color-neutral-600); white-space: pre-wrap;"></p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px;">
+                <div>
+                    <strong>Initiators:</strong>
+                    <div id="bio-initiators" style="color: var(--color-neutral-600);"></div>
+                </div>
+                <div>
+                    <strong>Organizers:</strong>
+                    <div id="bio-organizers" style="color: var(--color-neutral-600);"></div>
+                </div>
+            </div>
+
+            <div>
+                <strong>Remarks:</strong>
+                <p id="bio-remarks"
+                    style="margin: 4px 0 0 0; color: var(--color-neutral-600); font-style: italic; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; overflow-y: auto; max-height: 200px; display: block;">
+                </p>
+            </div>
+        </div>
+
+        <div class="form-actions form-actions--end form-actions--lg">
+            <button type="button" class="btn-secondary modal-close">Close</button>
+        </div>
+    </dialog>
+
+    <!-- ARIA Modal Dialog for Edit Program -->
+    <dialog id="modal-edit-program" class="modal card" aria-labelledby="modal-edit-title">
+        <h4 id="modal-edit-title">Update Program</h4>
+        <form id="form-edit-program">
+            <input type="hidden" id="edit_prog_id">
+
+            <div class="input-group">
+                <label for="edit_prog_name">Program Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="edit_prog_name" name="name" required aria-required="true" class="form-control">
+            </div>
+
+            <div class="grid-2col">
+                <div class="input-group">
+                    <label for="edit_prog_category">Category</label>
+                    <input type="text" id="edit_prog_category" name="category" class="form-control"
+                        placeholder="e.g. General, Social/Cultural">
+                </div>
+                <div class="input-group">
+                    <label for="edit_prog_label">Participant Label</label>
+                    <input type="text" id="edit_prog_label" name="participant_label" class="form-control"
+                        placeholder="e.g. Member, Applicant, Student">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="edit_prog_purpose">Purpose</label>
+                <textarea id="edit_prog_purpose" name="purpose" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="grid-2col">
+                <div class="input-group">
+                    <label for="edit_prog_funding">Funding Source</label>
+                    <input type="text" id="edit_prog_funding" name="funding" class="form-control">
+                </div>
+                <div class="input-group">
+                    <label for="edit_prog_skin">Mother Envelope Skin <span class="required"
+                            aria-hidden="true">*</span></label>
+                    <select id="edit_prog_skin" name="skin" class="form-control" required aria-required="true">
+                        <option value="Sky Blue">Sky Blue</option>
+                        <option value="Emerald">Emerald</option>
+                        <option value="Sunset">Sunset</option>
+                        <option value="Amethyst">Amethyst</option>
+                        <option value="Coral">Coral</option>
+                        <option value="Slate">Slate</option>
+                        <option value="Spring Blossom">Spring Blossom</option>
+                        <option value="Summer Heat">Summer Heat</option>
+                        <option value="Autumn Gold">Autumn Gold</option>
+                        <option value="Winter Frost">Winter Frost</option>
+                        <option value="Midnight Bloom">Midnight Bloom</option>
+                        <option value="Ocean Deep">Ocean Deep</option>
+                        <option value="Forrest Rain">Forrest Rain</option>
+                        <option value="Desert Sand">Desert Sand</option>
+                        <option value="Neon Ghost">Neon Ghost</option>
+                        <option value="Cyberpunk">Cyberpunk</option>
+                        <option value="Royal Velvet">Royal Velvet</option>
+                        <option value="Imperial Jade">Imperial Jade</option>
+                        <option value="Rustic Oak">Rustic Oak</option>
+                        <option value="Metallic Steel">Metallic Steel</option>
+                        <option value="Rose Quartz">Rose Quartz</option>
+                        <option value="Midnight Obsidian">Midnight Obsidian</option>
+                        <option value="Golden Hour">Golden Hour</option>
+                        <option value="Lavender Mist">Lavender Mist</option>
+                        <option value="Mint Breeze">Mint Breeze</option>
+                        <option value="Sunset Glow">Sunset Glow</option>
+                        <option value="Northern Lights">Northern Lights</option>
+                        <option value="Cherry Blossom">Cherry Blossom</option>
+                        <option value="Matcha Tea">Matcha Tea</option>
+                        <option value="Coffee Bean">Coffee Bean</option>
+                        <option value="Galaxy Dust">Galaxy Dust</option>
+                        <option value="Electric Lime">Electric Lime</option>
+                        <option value="Bubblegum">Bubblegum</option>
+                        <option value="Vintage Sepia">Vintage Sepia</option>
+                        <option value="Modern Slate">Modern Slate</option>
+                        <option value="Deep Crimson">Deep Crimson</option>
+                        <option value="Tropical Island">Tropical Island</option>
+                        <option value="Arctic Tundra">Arctic Tundra</option>
+                        <option value="Mediterranean">Mediterranean</option>
+                        <option value="Savannah">Savannah</option>
+                        <option value="Sakura">Sakura</option>
+                        <option value="Fire & Ice">Fire & Ice</option>
+                        <option value="Earth & Sky">Earth & Sky</option>
+                        <option value="Stardust">Stardust</option>
+                        <option value="Copper Mine">Copper Mine</option>
+                        <option value="Moonstone">Moonstone</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="input-group">
+                    <label for="edit_prog_initiators">Initiators</label>
+                    <input type="text" id="edit_prog_initiators" name="initiators" class="form-control">
+                </div>
+                <div class="input-group">
+                    <label for="edit_prog_organizers">Organizers</label>
+                    <input type="text" id="edit_prog_organizers" name="organizers" class="form-control">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="edit_prog_remarks">Remarks</label>
+                <input type="text" id="edit_prog_remarks" name="remarks" class="form-control">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Update Program</button>
+                <button type="button" class="btn-secondary modal-close">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ARIA Modal Dialog for New Session/Activity Entry -->
+    <dialog id="modal-new-session" class="modal card" aria-labelledby="modal-session-title">
+        <h4 id="modal-session-title">Schedule New Activity</h4>
+        <form id="form-new-session">
+            <input type="hidden" id="session_program_id">
+            <div class="input-group">
+                <label for="session_title">Activity Title <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="session_title" name="title" required aria-required="true" class="form-control"
+                    placeholder="e.g. Monthly Meeting, Distribution, Training">
+            </div>
+            <div class="grid-2col">
+                <fieldset class="input-group fieldset-reset">
+                    <legend class="field-legend">Date <span
+                            class="required" aria-hidden="true">*</span></legend>
+                    <div style="display: flex; gap: 6px;">
+                        <input type="hidden" id="session_date" name="date_str">
+                        <select id="session_date_month" aria-label="Month" class="form-control" required
+                            style="flex: 2; padding: 6px;">
+                            <option value="01">January</option>
+                            <option value="02">February</option>
+                            <option value="03">March</option>
+                            <option value="04">April</option>
+                            <option value="05">May</option>
+                            <option value="06">June</option>
+                            <option value="07">July</option>
+                            <option value="08">August</option>
+                            <option value="09">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <select id="session_date_day" aria-label="Day" class="form-control" required
+                            style="flex: 1; padding: 6px;">
+                            <option value="01">01</option>
+                            <option value="02">02</option>
+                            <option value="03">03</option>
+                            <option value="04">04</option>
+                            <option value="05">05</option>
+                            <option value="06">06</option>
+                            <option value="07">07</option>
+                            <option value="08">08</option>
+                            <option value="09">09</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="15">15</option>
+                            <option value="16">16</option>
+                            <option value="17">17</option>
+                            <option value="18">18</option>
+                            <option value="19">19</option>
+                            <option value="20">20</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                            <option value="25">25</option>
+                            <option value="26">26</option>
+                            <option value="27">27</option>
+                            <option value="28">28</option>
+                            <option value="29">29</option>
+                            <option value="30">30</option>
+                            <option value="31">31</option>
+                        </select>
+                        <select id="session_date_year" aria-label="Year" class="form-control" required
+                            style="flex: 1; padding: 6px;">
+                            <!-- Using realistic years including past years just in case -->
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                        </select>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="input-group" style="margin-top: 12px;">
+                <label for="session_location">Activity Venue / Location</label>
+                <input type="text" id="session_location" name="location" class="form-control"
+                    placeholder="e.g. Barangay Hall, Covered Court, etc.">
+            </div>
+            <div class="input-group" style="margin-top: 12px; margin-bottom: 12px;">
+                <label for="session_remarks">Notes / Highlights / Remarks</label>
+                <textarea id="session_remarks" name="desc" class="form-control" rows="3"
+                    placeholder="Enter any important details, observations, or highlights from this activity..."
+                    style="resize: vertical;"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="btn-save-session">Save Activity</button>
+                <button type="button" class="btn-secondary modal-close">Cancel</button>
+            </div>
+            <div id="duplicate-copy-attendees-wrapper"
+                style="display: none; margin-top: 12px; padding: 10px; border: 1px solid var(--color-neutral-300); border-radius: 6px; background: var(--color-neutral-50);">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9em;">
+                    <input type="checkbox" id="duplicate_copy_attendees" checked>
+                    Also copy all participants from the original activity
+                </label>
+            </div>
+            <input type="hidden" id="duplicate_from_sid" value="">
+        </form>
+    </dialog>
+
+    <!-- Batch Entry / Add Participants Modal -->
+    <dialog id="modal-batch-entry" class="modal card" aria-labelledby="batch-entry-title"
+        style="max-width: 800px; width: 95%;">
+        <div class="flex-between section-divider">
+            <h4 id="batch-entry-title" style="margin: 0;">Batch Add Participants</h4>
+            <button type="button" class="btn-outline modal-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        </div>
+
+        <div style="display: flex; gap: 20px;">
+            <!-- Left Side: Session Details -->
+            <div style="flex: 1; border-right: 1px solid var(--color-neutral-200); padding-right: 20px;">
+                <form id="form-batch-entry">
+                    <input type="hidden" id="batch_program_id">
+
+                    <div id="batch-session-details-panel">
+                        <div class="input-group">
+                            <label for="batch_title">Activity Title <span class="required"
+                                    aria-hidden="true">*</span></label>
+                            <input type="text" id="batch_title" name="title" required class="form-control"
+                                placeholder="e.g. Day 1 Training">
+                        </div>
+
+                        <div class="grid-2col">
+                            <div class="input-group">
+                                <label for="batch_date">Date <span class="required" aria-hidden="true">*</span></label>
+                                <input type="date" id="batch_date" name="date" required class="form-control" value="">
+                            </div>
+                            <div class="input-group">
+                                <label for="batch_duration">Duration</label>
+                                <input type="text" id="batch_duration" name="duration" class="form-control"
+                                    placeholder="1 day">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group" style="margin-top: 16px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <label style="margin: 0;">Member Filters</label>
+                            <button type="button" id="btn-toggle-adv-filters" class="btn-text"
+                                style="font-size: 0.85em; padding: 0; color: var(--color-primary); background: none; border: none; cursor: pointer;">Show
+                                Advanced Filters <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg></button>
+                        </div>
+
+                        <input type="text" id="batch_filter_text" class="form-control" style="margin-bottom: 8px;"
+                            placeholder="Search Name or PWD ID...">
+                        <select id="batch_filter_brgy" class="form-control" style="margin-bottom: 8px;">
+                            <option value="- All Barangays -">- All Barangays -</option>
+                        </select>
+                        <select id="batch_filter_status" class="form-control" style="margin-bottom: 8px;">
+                            <option value="active">Active Members Only</option>
+                            <option value="all">All Statuses</option>
+                        </select>
+
+                        <!-- Advanced Filters Panel -->
+                        <div id="adv-batch-filters"
+                            style="display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; padding: 12px; background: var(--color-neutral-50); border: 1px solid var(--color-neutral-200); border-radius: 6px;">
+                            <select id="batch_filter_civil" class="form-control">
+                                <option value="- ALL -">- Civil Status -</option>
+                            </select>
+                            <select id="batch_filter_sex" class="form-control">
+                                <option value="- ALL -">- Sex -</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                            <select id="batch_filter_voter" class="form-control">
+                                <option value="- ALL -">- Voter Status -</option>
+                            </select>
+                            <select id="batch_filter_disability" class="form-control" title="Primary Disability">
+                                <option value="- ALL -">- Primary Disability -</option>
+                            </select>
+                            <select id="batch_filter_education" class="form-control">
+                                <option value="- ALL -">- Education -</option>
+                            </select>
+                            <select id="batch_filter_skill" class="form-control">
+                                <option value="- ALL -">- Skill -</option>
+                            </select>
+                        </div>
+
+                        <button type="button" id="btn-batch-load-members" class="btn-outline w-full"
+                            style="margin-top: 8px;">
+                            Search Members
+                        </button>
+                    </div>
+
+                    <div class="form-actions form-actions--xl">
+                        <button type="submit" class="btn-primary w-full" id="btn-save-batch">Save Batch Entry</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Member Selection -->
+            <div style="flex: 2; display: flex; flex-direction: column; overflow: hidden;">
+                <div class="flex-between" style="margin-bottom: 12px;">
+                    <strong style="color: var(--color-neutral-700);">Select Attendees</strong>
+                    <label
+                        style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.9em; user-select: none;">
+                        <input type="checkbox" id="batch-select-all"> Select All Loaded
+                    </label>
+                </div>
+
+                <div class="table-container"
+                    style="flex: 1; border: 1px solid var(--color-neutral-300); border-radius: 6px; overflow-y: auto; max-height: 400px;">
+                    <ul class="list-group" id="batch-members-list" role="listbox" aria-multiselectable="true"
+                        aria-label="Select Attendees">
+                        <li style="padding: 20px; text-align: center; color: var(--color-neutral-500); list-style: none;">
+                            Use the filters on the left and click "Search Members" to load list.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+</div>
+
+<!-- Live Excel Builder Export Modal -->
+<dialog id="modal-export-fields" class="modal card" aria-labelledby="export-menu-title"
+    style="max-width: 900px; width: 95%;">
+    <div class="flex-between section-divider">
+        <h4 id="export-menu-title" style="margin: 0;">Live Excel Builder</h4>
+        <button type="button" class="btn-outline modal-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+    </div>
+
+    <form id="form-export-config">
+        <input type="hidden" id="export-session-id">
+
+        <div style="display: flex; gap: 20px;">
+            <!-- Left Pane: Mapping Controls -->
+            <div
+                style="flex: 1; border-right: 1px solid var(--color-neutral-200); padding-right: 20px; max-height: 60vh; overflow-y: auto;">
+                <div class="input-group">
+                    <label for="export_filename">File Name <span class="required" aria-hidden="true">*</span></label>
+                    <input type="text" id="export_filename" name="filename" required class="form-control"
+                        placeholder="e.g. Session_Roster">
+                </div>
+                <div class="input-group" style="margin-top: 12px; margin-bottom: 16px;">
+                    <label for="export_sheet_title">Sheet Title (Header Label)</label>
+                    <input type="text" id="export_sheet_title" name="sheet_title" class="form-control"
+                        placeholder="Optional header note in Excel">
+                </div>
+
+                <h5 style="margin-bottom: 8px; color: var(--color-neutral-700); border-bottom: 1px solid var(--color-neutral-200); padding-bottom: 4px;">
+                    Field Mapping</h5>
+                <p style="font-size: 0.85em; color: var(--color-neutral-500); margin-bottom: 12px;">Check a field and enter its starting
+                    coordinate (e.g. A4). The system will automatically suggest coordinates to save typing.</p>
+
+                <div id="export-fields-builder-list" style="display: flex; flex-direction: column; gap: 8px;">
+                    <!-- JS injected rows: checkbox + label + coordinate input -->
+                </div>
+            </div>
+
+            <!-- Right Pane: Live Preview Grid -->
+            <div style="flex: 1.5; display: flex; flex-direction: column;">
+                <h5 style="margin-bottom: 8px; color: var(--color-neutral-700);">Live Preview Grid</h5>
+                <div
+                    style="flex: 1; border: 1px solid var(--color-neutral-300); border-radius: 6px; overflow: auto; background: var(--color-neutral-50); position: relative;">
+                    <!-- We will draw a CSS grid representing Excel cells -->
+                    <div id="live-excel-preview"
+                        style="display: grid; grid-template-columns: 40px repeat(10, minmax(60px, 1fr)); gap: 1px; background: var(--color-neutral-300); padding-top: 1px; padding-left: 1px; font-size: 0.8em;">
+                        <!-- Top Left Corner -->
+                        <div style="background: var(--color-neutral-200);"></div>
+                        <!-- Column Headers A-J -->
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">A</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">B</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">C</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">D</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">E</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">F</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">G</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">H</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">I</div>
+                        <div style="background: var(--color-neutral-200); text-align: center; font-weight: bold; padding: 4px;">J</div>
+                        <!-- Rows 1 to 10 injected via JS -->
+                    </div>
+                </div>
+                <div
+                    style="font-size: 0.8em; color: var(--color-neutral-500); margin-top: 8px; display: flex; justify-content: space-between;">
+                    <span id="export-validation-msg" style="color: var(--color-danger-text); font-weight: 500;"></span>
+                    <span>*Lightweight Data Injector</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions form-actions--end form-actions--lg">
+            <button type="submit" class="btn-primary" id="btn-confirm-export">Download Excel</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Hidden iframe for printing -->
+<iframe id="print-frame" style="display:none;"></iframe>
+
+<style>
+    /* Programs View specific styling for 3-lane layout */
+    .lanes-container .lane {
+        border: 2px solid transparent;
+        transition: border-color 0.2s;
+    }
+
+    .lanes-container .lane:focus {
+        border-color: var(--color-primary);
+        outline: none;
+        /* Provide custom lane visible focus */
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .list-group {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .list-item {
+        padding: 10px;
+        border-bottom: 1px solid var(--color-neutral-200);
+        cursor: pointer;
+    }
+
+    .list-item[aria-selected="true"] {
+        background-color: var(--color-selected-bg);
+        border-left: 4px solid var(--color-selected-border);
+    }
+
+    .list-item:hover {
+        background-color: var(--color-row-alt);
+    }
+
+    /* --- Consolidated from repeated inline styles --- */
+    .grid-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .form-actions--end { justify-content: flex-end; }
+    .form-actions--tight { margin-top: 12px; }
+    .form-actions--lg { margin-top: 24px; }
+    .form-actions--xl { margin-top: 32px; }
+
+    .section-divider {
+        border-bottom: 1px solid var(--color-neutral-200);
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+    .dialog-menu-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .fieldset-reset {
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    .field-legend {
+        font-weight: 500;
+        font-size: 0.9em;
+        margin-bottom: 6px;
+        color: var(--color-neutral-600);
+    }
+</style>

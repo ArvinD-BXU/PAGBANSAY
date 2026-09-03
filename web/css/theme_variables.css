@@ -1,0 +1,103 @@
+:root {
+    /* 
+     * Core theme variables — Bayanihan Teal palette
+     * Every color pair below is WCAG AA-verified (contrast ratios noted inline)
+     */
+    --color-page-bg: #FAF9F6;
+    /* warm paper white — softer for long data-entry sessions */
+    --color-text-body: #2A2622;
+    /* 15.0:1 vs panel white, 14.3:1 vs page-bg */
+
+    --color-header-bg: #0B2E33;
+    /* deep teal-navy, distinctive vs generic near-black */
+    --color-text-header: #0f172a;
+    --color-header-text-w: #FFFFFF;
+    /* 14.5:1 vs header-bg */
+
+    --color-panel-bg: #ffffff;
+    --color-row-alt: #F6F4EF;
+    --color-label-gray: #52606D;
+    --color-input-bg: #FFFFFF;
+    --color-input-text: #0F172A;
+    --color-input-border: #64748B;
+    --color-placeholder: #475569;
+    --color-outline-text: #334155;
+    --color-outline-bg: transparent;
+    --color-on-primary: #FFFFFF;
+    /* warm-tinted row stripe to match page-bg */
+
+    --color-selected-bg: #E3F1EF;
+    --color-selected-border: #146C6C;
+
+    --color-primary: #146C6C;
+    /* Bayanihan Teal — 6.2:1 vs white */
+    --color-primary-hover: #0F5555;
+    /* 8.6:1 vs white */
+
+    --color-success: #15803D;
+    /* 5.0:1 vs white */
+    --color-success-hover: #0E6430;
+
+    --color-danger: #B91C1C;
+    /* 6.5:1 vs white */
+
+    --color-warning: #B45309;
+    /* 5.0:1 vs white — darkened from amber for text-safe use */
+    --color-accent: #C77D26;
+    /* warm ochre — for borders/icons/large UI (3.3:1, meets non-text AA) */
+    --color-accent-text: #9C5F17;
+    /* darker ochre for when the accent is used as text — 5.2:1 vs white */
+
+    /* --- CUSTOMIZATION SOCKETS (Visual Lab & Accessibility) --- */
+    --font-scale-multiplier: 1.0;
+    --motion-reduction: 1;
+    /* 1 for normal, 0 for reduced */
+
+    /* Typography Foundations */
+    --font-family-normal: 'Public Sans', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    /* Public Sans — designed for the US civic/gov web design system; fits a civic records tool and stays highly legible */
+    --font-family-dyslexic: 'Lexend', 'OpenDyslexic', 'Comic Sans MS', 'Cursive', sans-serif;
+    --current-font-family: var(--font-family-normal);
+    /* styles.css's own --font-family-base reads from --current-font-family — do not redefine --font-family-base here, that caused a circular reference */
+
+    /* Typography Scale */
+    --font-size-h1: calc(1.75rem * var(--font-scale-multiplier));
+    --font-size-h2: calc(1.375rem * var(--font-scale-multiplier));
+    --font-size-h3: calc(1.125rem * var(--font-scale-multiplier));
+    --font-size-body: calc(1rem * var(--font-scale-multiplier));
+    --font-size-sm: calc(0.875rem * var(--font-scale-multiplier));
+    --font-size-xs: calc(0.75rem * var(--font-scale-multiplier));
+
+    /* Spacing & Layout Tokens (Scalable) */
+    --spacing-sm: calc(0.5rem * var(--font-scale-multiplier));
+    --spacing-md: calc(1rem * var(--font-scale-multiplier));
+    --spacing-lg: calc(1.5rem * var(--font-scale-multiplier));
+    --spacing-xl: calc(2rem * var(--font-scale-multiplier));
+
+    /* Radius Tokens for a modern softened look */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+
+    /* Shadow Scale */
+    --shadow-sm: 0 1px 2px rgba(11,46,51,0.06);
+    --shadow-md: 0 4px 6px rgba(11,46,51,0.10);
+    --shadow-lg: 0 8px 24px rgba(11,46,51,0.14);
+    --shadow-xl: 0 16px 40px rgba(11,46,51,0.20);
+
+    /* Strict Accessibility Focus Variables */
+    --focus-ring-color: color-mix(in srgb, var(--color-accent) 55%, white);
+    --focus-ring-width: 3px;
+    --color-border: #E4E0D8;
+    /* warm-neutral border to match the paper-white bg */
+
+    /* Transition Speeds (Motion Reduction) */
+    --transition-speed-fast: calc(0.1s * var(--motion-reduction));
+    --transition-speed-base: calc(0.2s * var(--motion-reduction));
+    --transition-speed-slow: calc(0.4s * var(--motion-reduction));
+}
+
+/* High Legibility Helper */
+.font-dyslexic {
+    --current-font-family: var(--font-family-dyslexic);
+}

@@ -1,0 +1,529 @@
+<div class="page-header" style="padding-bottom: var(--spacing-md); margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-border); flex-shrink: 0; display: flex; justify-content: space-between; align-items: flex-end;">
+    <div>
+        <h1 style="margin: 0; font-size: var(--font-size-h1, 1.75rem); color: var(--color-text-header);">Settings & Logs</h1>
+        <p style="margin: 4px 0 0 0; color: var(--color-label-gray);">System configuration and activity monitoring.</p>
+    </div>
+</div>
+<div class="settings-view" style="display: flex; height: calc(100vh - 120px); gap: var(--spacing-lg);">
+    <!-- Left Navigation Sidebar -->
+    <nav class="settings-sidebar card" aria-label="Settings Categories"
+        style="flex: 0 0 250px; display: flex; flex-direction: column; padding: var(--spacing-md) 0; height: fit-content;">
+        <h3
+            style="padding: 0 var(--spacing-md); margin-top: 0; margin-bottom: var(--spacing-md); color: var(--color-primary-text);">
+            Settings</h3>
+
+        <!-- Unordered list for semantic navigation -->
+        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column;">
+            <li>
+                <a href="#logs" class="settings-nav-item active" aria-current="page" data-target="settings-logs">
+                    Activity Logs
+                </a>
+            </li>
+            <li>
+                <a href="#security" class="settings-nav-item" data-target="settings-security">
+                    Security & Encoders
+                </a>
+            </li>
+            <li>
+                <a href="#accessibility" class="settings-nav-item" data-target="settings-accessibility">
+                    Visual Lab & Accessibility Functions
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Right Main Content Area -->
+    <main class="settings-content" aria-label="Settings Content"
+        style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; position: relative;">
+        <!-- Hidden skip link for SR power users -->
+        <a href="#current-settings-heading" class="sr-only sr-only-focusable">Skip to settings content</a>
+
+        <!-- Section: Activity Logs (Pillar 1) -->
+        <section id="settings-logs" class="settings-section active card glass-panel"
+            style="display: flex; flex-direction: column; height: 100%;">
+            <header class="flex-between"
+                class="section-header">
+                <h2 id="current-settings-heading" class="heading-reset" tabindex="-1">Activity Logs</h2>
+            </header>
+
+            <div class="filter-bar"
+                style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md); align-items: flex-end; flex-wrap: wrap;">
+                <div class="input-group" style="margin-bottom: 0; flex: 2; min-width: 250px;">
+                    <label for="log-search">Search Logs</label>
+                    <input type="text" id="log-search" class="form-control"
+                        placeholder="Search details, actions, or users...">
+                </div>
+                <div class="input-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                    <label for="log-category-filter">Category</label>
+                    <select id="log-category-filter" class="form-control">
+                        <option value="All">All Categories</option>
+                        <option value="System">System Error</option>
+                        <option value="Member Ops">Member Ops</option>
+                        <option value="Program Ops">Program Ops</option>
+                        <option value="Participation">Participation</option>
+                        <option value="Security">Security / Auth</option>
+                    </select>
+                </div>
+                <div class="input-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                    <label for="log-date-filter">Date Range</label>
+                    <select id="log-date-filter" class="form-control">
+                        <option value="">All Time</option>
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="365">Last 365 Days</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: var(--spacing-sm);">
+                    <button type="button" id="btn-refresh-logs" class="btn-outline">Apply</button>
+                    <button type="button" id="btn-export-logs" class="btn-primary">Export CSV</button>
+                </div>
+            </div>
+
+            <div id="log-summary"
+                style="margin-bottom: var(--spacing-sm); font-size: 0.9em; color: var(--color-label-gray); font-weight: 500;">
+                Showing most recent activity...
+            </div>
+
+            <div class="table-container" style="flex-grow: 1; overflow-y: auto;">
+                <table class="data-table" id="audit-table">
+                    <caption class="sr-only">System Activity and Audit Logs</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Timestamp</th>
+                            <th scope="col">Action</th>
+                            <th scope="col">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="audit-tbody" aria-live="polite">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--color-label-gray);">Loading activity
+                                logs...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section: Security & Encoders (Pillar 2 & Foundation) -->
+        <section id="settings-security" class="settings-section card glass-panel settings-section-inactive">
+            <header
+                class="section-header">
+                <h2 class="heading-reset" tabindex="-1">Security & System State</h2>
+                <p style="margin: 4px 0 0 0; color: var(--color-label-gray); font-size: 0.9em;">Manage user access and
+                    Passkey Protocol.</p>
+            </header>
+
+            <div style="flex-grow: 1; overflow-y: auto; padding-right: var(--spacing-sm);">
+                <!-- My Profile (Visible to Everyone) -->
+                <div
+                    style="margin-bottom: var(--spacing-xl); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-border);">
+                    <h4 class="subhead">My Profile</h4>
+                    <p class="section-desc">
+                        Manage your personal account security.</p>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(0,0,0,0.02); border-radius: var(--border-radius-md); border: 1px solid var(--color-border); max-width: 600px;">
+                        <div>
+                            <span style="font-weight: 600; font-size: 1.1em;" id="my-profile-name">...</span>
+                            <div style="margin-top: 4px;">
+                                <span id="my-profile-role" class="neon-badge badge-encoder">...</span>
+                            </div>
+                        </div>
+                        <button id="btn-change-my-pin" class="btn-outline">Change My PIN</button>
+                    </div>
+                </div>
+
+                <!-- Admin-Only Settings Container -->
+                <div id="admin-only-settings">
+                    <!-- Encoder Management -->
+                    <div class="section-block">
+                        <h4
+                            style="margin-top: 0; color: var(--color-text-header); display: flex; align-items: center; justify-content: space-between;">
+                            Encoder Management
+                            <button id="btn-add-encoder" class="btn-text" style="font-size: 0.85em;">+ Add New
+                                Encoder</button>
+                        </h4>
+                        <p class="section-desc">
+                            Manage system access and roles for staff accountability.</p>
+
+                        <div class="table-container"
+                            style="border: 1px solid var(--color-border); border-radius: var(--border-radius-md);">
+                            <table class="data-table" id="encoder-management-table" style="font-size: 0.85em;">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="encoder-list-tbody">
+                                    <!-- Initial state: Admin -->
+                                    <tr>
+                                        <td style="font-weight: 600;">Admin</td>
+                                        <td><span class="neon-badge badge-admin">Director</span></td>
+                                        <td><span style="color: var(--color-success-text);">● Active</span></td>
+                                        <td>
+                                            <button class="btn-text" style="padding: 2px 4px; height: auto;">Change
+                                                PIN</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Passkey Protocol (Security Toggles) -->
+                    <div class="section-block">
+                        <h4 class="subhead">Passkey Protocol</h4>
+                        <p class="section-desc">
+                            Control which actions require PIN verification before they can proceed.</p>
+
+                        <div style="display: flex; flex-direction: column; gap: var(--spacing-md); max-width: 600px;">
+
+                            <!-- Toggle: Require PIN at Startup -->
+                            <label
+                                class="toggle-row">
+                                <input type="checkbox" id="toggle-pin-startup"
+                                    class="toggle-checkbox">
+                                <div>
+                                    <strong class="block-title">Require PIN at Startup</strong>
+                                    <span class="hint-text">Lock the app and
+                                        require PIN verification each time it launches.</span>
+                                </div>
+                            </label>
+
+                            <!-- Toggle: Require PIN for Updates -->
+                            <label
+                                class="toggle-row">
+                                <input type="checkbox" id="toggle-pin-update"
+                                    class="toggle-checkbox">
+                                <div>
+                                    <strong class="block-title">Require PIN for Updates</strong>
+                                    <span class="hint-text">Prompt for PIN
+                                        before saving member profile changes.</span>
+                                </div>
+                            </label>
+
+                            <!-- Toggle: Require PIN for Deletions -->
+                            <label
+                                class="toggle-row">
+                                <input type="checkbox" id="toggle-pin-delete"
+                                    class="toggle-checkbox">
+                                <div>
+                                    <strong class="block-title">Require PIN for Deletions</strong>
+                                    <span class="hint-text">Prompt for PIN
+                                        before deleting members, voiding sessions, or removing attendance.</span>
+                                </div>
+                            </label>
+
+                            <!-- Toggle: Require PIN for Exports -->
+                            <label
+                                class="toggle-row">
+                                <input type="checkbox" id="toggle-pin-export"
+                                    class="toggle-checkbox">
+                                <div>
+                                    <strong class="block-title">Require PIN for Exports</strong>
+                                    <span class="hint-text">Prompt for PIN
+                                        before exporting data (CSV, Excel, reports).</span>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div> <!-- End Admin-Only Settings Container -->
+</div>
+</section>
+
+<!-- Section: Accessibility Lab (Pillar 3) -->
+<!-- Section: Visual Lab & Accessibility Functions (Pillar 3) -->
+<section id="settings-accessibility" class="settings-section card glass-panel settings-section-inactive">
+    <header
+        class="section-header">
+        <h2 class="heading-reset" tabindex="-1">Visual Lab & Accessibility Functions</h2>
+        <p style="margin: 4px 0 0 0; color: var(--color-label-gray); font-size: 0.9em;">Tailor the interface to your
+            vision and navigational needs.</p>
+    </header>
+
+    <div style="flex-grow: 1; overflow-y: auto; padding-right: var(--spacing-sm);">
+
+        <!-- Section 1: Appearance and accessibility options -->
+        <div class="section-block">
+            <h4 class="subhead">Appearance and Accessibility</h4>
+            <p class="action-hint">Choose one color mode, then adjust reading and motion preferences if needed.</p>
+
+            <fieldset style="border: 0; padding: 0; margin: 0 0 var(--spacing-lg) 0;">
+                <legend style="font-weight: 600; color: var(--color-text-header); margin-bottom: var(--spacing-sm);">Color mode</legend>
+                <div
+                class="responsive-grid-280">
+                <label class="checkbox-item checkbox-item--wrap">
+                    <input type="radio" id="pref-system-theme" name="color-mode" value="system">
+                    <div>
+                        <strong class="block-title">Use Device Setting</strong>
+                        <span class="hint-text">Follow your computer's Light or Dark appearance setting.</span>
+                    </div>
+                </label>
+
+                <label class="checkbox-item checkbox-item--wrap">
+                    <input type="radio" id="pref-light-mode" name="color-mode" value="light">
+                    <div>
+                        <strong class="block-title">Light</strong>
+                        <span class="hint-text">Use the standard Bayanihan Teal light appearance.</span>
+                    </div>
+                </label>
+
+                <label class="checkbox-item checkbox-item--wrap">
+                    <input type="radio" id="pref-dark-mode" name="color-mode" value="dark">
+                    <div>
+                        <strong class="block-title">Dark</strong>
+                        <span class="hint-text">Use a dark navy and slate appearance for low-light environments.</span>
+                    </div>
+                </label>
+
+                <label class="checkbox-item checkbox-item--wrap">
+                    <input type="radio" id="pref-high-contrast" name="color-mode" value="high-contrast">
+                    <div>
+                        <strong class="block-title">High Contrast</strong>
+                        <span class="hint-text">Use black, white, and yellow colors for maximum readability.</span>
+                    </div>
+                </label>
+                </div>
+            </fieldset>
+
+            <fieldset style="border: 0; padding: 0; margin: 0;">
+                <legend style="font-weight: 600; color: var(--color-text-header); margin-bottom: var(--spacing-sm);">Reading and motion</legend>
+                <div
+                class="responsive-grid-280">
+                <!-- High Legibility -->
+                <label class="checkbox-item checkbox-item--wrap">
+                    <input type="checkbox" id="pref-dyslexic-font" style="margin-top: 4px;">
+                    <div>
+                        <strong class="block-title">Use Easier-to-Read Font</strong>
+                        <span class="hint-text">Switches to fonts designed to
+                            prevent letter confusion and improve reading speed.</span>
+                    </div>
+                </label>
+
+                <!-- Motion Reduction -->
+                <label class="checkbox-item checkbox-item--wrap">
+                    <input type="checkbox" id="pref-reduce-motion" style="margin-top: 4px;">
+                    <div>
+                        <strong class="block-title">Reduce Animation and Motion</strong>
+                        <span class="hint-text">Disable non-essential
+                            animations and transitions to prevent dizziness.</span>
+                    </div>
+                </label>
+            </div>
+            </fieldset>
+        </div>
+
+        <!-- Section 2: Display Tuner -->
+        <div
+            style="margin-bottom: var(--spacing-xl); padding-top: var(--spacing-md); border-top: 1px solid var(--color-border);">
+            <h4 class="subhead">Display Tuner (Manual Control)</h4>
+            <p class="action-hint">Fine-tune the interface elements to perfectly match your preferences.</p>
+
+            <!-- Live Preview: reads the exact same CSS variables the rest of the app uses, so it
+                 updates instantly as you adjust anything below — no need to leave this screen to
+                 check how a change looks. -->
+            <div id="visual-lab-preview"
+                style="margin-bottom: var(--spacing-lg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); overflow: hidden;">
+                <div
+                    style="padding: 6px 12px; background: var(--color-header-bg); color: var(--color-header-text-w); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                    Live Preview</div>
+                <div style="padding: var(--spacing-lg); background: var(--color-page-bg);">
+                    <div
+                        style="background: var(--color-panel-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-md); padding: var(--spacing-lg);">
+                        <h3
+                            style="margin: 0 0 4px 0; font-size: var(--font-size-h3); color: var(--color-text-header);">
+                            Sample Card Heading</h3>
+                        <p
+                            style="margin: 0 0 var(--spacing-md) 0; font-size: var(--font-size-body); color: var(--color-text-body);">
+                            This is body text, shown exactly as it will look across the app —
+                            <a href="#" onclick="return false;" style="color: var(--color-primary-text);">including
+                                a link</a> like this one.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-sm); align-items: center;">
+                            <button type="button" class="btn-primary" tabindex="-1"
+                                style="pointer-events: none;">Primary Button</button>
+                            <button type="button" class="btn-outline" tabindex="-1"
+                                style="pointer-events: none;">Secondary</button>
+                            <span class="neon-badge badge-success">Active</span>
+                            <span class="neon-badge badge-danger">Overdue</span>
+                            <span class="neon-badge badge-primary">Info</span>
+                        </div>
+                        <p
+                            style="margin: var(--spacing-md) 0 0 0; font-size: var(--font-size-xs); color: var(--color-label-gray);">
+                            Small caption / helper text sample.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-lg); max-width: 700px;">
+
+                <!-- Text Scaling -->
+                <div class="input-group">
+                    <label for="range-font-scale" style="display: flex; justify-content: space-between;">
+                        Global Scale Factor:
+                        <span id="val-font-scale" style="color: var(--color-primary-text); font-weight: bold;">100%</span>
+                    </label>
+                    <input type="range" id="range-font-scale" min="80" max="250" value="100" step="5"
+                        style="width: 100%; cursor: pointer;">
+                    <p style="font-size: 0.8rem; color: var(--color-label-gray); margin-top: 4px;">Adjusts the size of
+                        text, buttons, and spacing together.</p>
+                </div>
+
+                <!-- Color Palette -->
+                <div>
+                    <label
+                        style="font-weight: 600; font-size: 0.9rem; color: var(--color-text-header); margin-bottom: 8px; display: block;">Custom Colors</label>
+                    <p id="custom-colors-note" class="action-hint" style="margin-top: 0;">Custom colors are available in Light mode. Dark and High Contrast use tested palettes for reliable readability.</p>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md);">
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label for="hex-primary" style="font-size: 0.8rem;">Primary Theme Color</label>
+                            <div class="color-swatch-row">
+                                <input type="text" id="hex-primary" class="form-control"
+                                    class="hex-input"
+                                    aria-label="Enter hex code for primary theme color (e.g. #2563EB)">
+                                <input type="color" id="color-primary-picker" value="#146c6c"
+                                    class="color-picker-input"
+                                    title="Open Visual Color Palette">
+                            </div>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label for="hex-header" style="font-size: 0.8rem;">Header & Navigation</label>
+                            <div class="color-swatch-row">
+                                <input type="text" id="hex-header" class="form-control"
+                                    class="hex-input"
+                                    aria-label="Enter hex code for header color">
+                                <input type="color" id="color-header-picker" value="#0b2e33"
+                                    class="color-picker-input"
+                                    title="Open Visual Color Palette">
+                            </div>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label for="hex-bg" style="font-size: 0.8rem;">Main Background</label>
+                            <div class="color-swatch-row">
+                                <input type="text" id="hex-bg" class="form-control"
+                                    class="hex-input"
+                                    aria-label="Enter hex code for main background color">
+                                <input type="color" id="color-bg-picker" value="#faf9f6"
+                                    class="color-picker-input"
+                                    title="Open Visual Color Palette">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Logic -->
+                <div
+                    style="margin-top: var(--spacing-md); padding: 16px; background: var(--color-danger-bg); border-radius: var(--border-radius-md); border: 1px solid var(--color-danger-border); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong style="display: block; color: var(--color-danger-text);">Restore Factory Design</strong>
+                        <span style="font-size: 0.85em; color: var(--color-danger-text-strong);">Instantly clear all custom themes and return to
+                            the professional default.</span>
+                    </div>
+                    <button type="button" id="btn-reset-appearance" class="btn-outline btn-danger-hover">Reset
+                        Now</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="appearance-persistence-msg"
+            style="padding: var(--spacing-md); background: var(--color-success-bg); border-radius: var(--border-radius-md); border: 1px solid var(--color-success-border); color: var(--color-success-text-strong); font-size: 0.9rem;">
+            <strong>Persistence Active:</strong> Your visual preferences are automatically saved and
+            will be applied every time you use the system.
+        </div>
+        <div id="appearance-accessibility-status" role="status" aria-live="polite" style="margin-top: var(--spacing-sm); font-size: 0.9rem; color: var(--color-text-body);"></div>
+
+    </div>
+</section>
+    </main>
+
+    <style>
+        /* Scoped styles for the settings navigation */
+        .settings-nav-item {
+            display: block;
+            padding: 10px var(--spacing-md);
+            color: var(--color-text-body);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .settings-nav-item:hover {
+            background-color: var(--color-row-alt);
+            color: var(--color-primary-text);
+        }
+
+        .settings-nav-item.active {
+            background-color: var(--color-selected-bg);
+            color: var(--color-primary-text);
+            border-left-color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        .settings-nav-item:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: -2px;
+        }
+
+        /* --- Consolidated from repeated inline styles --- */
+        .section-block { margin-bottom: var(--spacing-xl); }
+        .section-header {
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+        .heading-reset { margin: 0; outline: none; }
+        .subhead { margin-top: 0; color: var(--color-text-header); }
+        .section-desc {
+            font-size: 0.9em;
+            color: var(--color-text-body);
+            margin-bottom: var(--spacing-md);
+        }
+        .hint-text { font-size: 0.85em; color: var(--color-label-gray); }
+        .block-title { display: block; }
+        .checkbox-item--wrap { height: auto; align-items: flex-start; }
+
+        .toggle-row {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            cursor: pointer;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--color-border);
+        }
+        .toggle-checkbox { margin-top: 3px; accent-color: var(--color-primary); }
+
+        .color-swatch-row { display: flex; gap: 8px; align-items: center; }
+        .hex-input {
+            width: 100px;
+            height: 36px;
+            padding: 4px 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .color-picker-input {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--color-border);
+            padding: 0;
+            background: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .responsive-grid-280 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+        }
+        .settings-section-inactive { display: none; height: 100%; }
+    </style>

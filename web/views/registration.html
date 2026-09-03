@@ -1,0 +1,471 @@
+<form id="registration-form" aria-labelledby="form-title" class="modern-form" novalidate>
+    <div class="page-header" style="padding-bottom: var(--spacing-md); margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-border); flex-shrink: 0; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+            <h1 id="form-title" style="margin: 0; font-size: var(--font-size-h1, 1.75rem); color: var(--color-text-header);">Registration</h1>
+            <p style="margin: 4px 0 0 0; color: var(--color-label-gray, var(--color-neutral-500));">Add or update PWD member profiles.</p>
+        </div>
+    </div>
+
+    <!-- Phase C: Form Error Summary Region -->
+    <div id="form-error-summary" class="alert alert-danger" role="alert" aria-live="assertive" tabindex="-1" style="display: none; margin-bottom: var(--spacing-md); background: var(--color-danger-bg); border: 1px solid #f87171; border-left: 4px solid #ef4444; border-radius: 4px; padding: 16px;">
+        <h4 style="margin: 0 0 8px 0; color: var(--color-danger-text-strong); display: flex; align-items: center; gap: 8px;">
+            <svg class="icon" aria-hidden="true"><use href="#icon-warning"></use></svg> Please fix the following errors:
+        </h4>
+        <ul id="form-error-list" style="margin: 0; padding-left: 20px; color: var(--color-danger-text); font-size: 0.9em;">
+            <!-- Errors injected here -->
+        </ul>
+    </div>
+
+    <div class="form-section card">
+        <h4>Personal Information</h4>
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="pwd_id">PWD ID Number <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="pwd_id" name="pwd_id" required aria-required="true"
+                    aria-describedby="pwd-id-desc" class="form-control">
+                <span id="pwd-id-desc" class="form-hint"
+                    style="font-size: 0.85em; color: var(--color-neutral-600); margin-top: 6px; display: block;">Please ensure you enter
+                    the unique PWD ID exactly as it appears on the physical card.</span>
+            </div>
+
+            <div class="input-group">
+                <label for="first_name">First Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="first_name" name="first_name" required aria-required="true" class="form-control">
+            </div>
+
+            <div class="input-group">
+                <label for="middle_name">Middle Name</label>
+                <input type="text" id="middle_name" name="middle_name" class="form-control">
+            </div>
+
+            <div class="input-group">
+                <label for="last_name">Last Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="last_name" name="last_name" required aria-required="true" class="form-control">
+            </div>
+
+            <div class="input-group">
+                <label for="suffix">Suffix</label>
+                <input type="text" id="suffix" name="suffix" placeholder="e.g. Jr., III" class="form-control">
+            </div>
+
+            <div class="input-group">
+                <label for="birth_date">Birth Date <span class="required" aria-hidden="true">*</span></label>
+                <div class="date-input-container" role="group" aria-labelledby="birth_date_label">
+                    <span id="birth_date_label" class="sr-only">Birth Date (Month, Day, Year)</span>
+                    <input type="text" id="birth_month" placeholder="MM" maxlength="2" class="form-control date-segment"
+                        aria-label="Month">
+                    <span class="date-separator" aria-hidden="true">/</span>
+                    <input type="text" id="birth_day" placeholder="DD" maxlength="2" class="form-control date-segment"
+                        aria-label="Day">
+                    <span class="date-separator" aria-hidden="true">/</span>
+                    <input type="text" id="birth_year" placeholder="YYYY" maxlength="4"
+                        class="form-control date-segment year" aria-label="Year">
+                </div>
+                <input type="hidden" id="birth_date" name="birth_date" required aria-required="true">
+                <div id="age-badge" aria-live="polite" class="badge sr-only"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="sex">Sex <span class="required" aria-hidden="true">*</span></label>
+                <select id="sex" name="sex" required aria-required="true" class="form-control">
+                    <option value="">Select...</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="civil_status">Civil Status <span class="required" aria-hidden="true">*</span></label>
+                <select id="civil_status" name="civil_status" required aria-required="true" class="form-control">
+                    <option value="">Select Status...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="blood_type">Blood Type</label>
+                <select id="blood_type" name="blood_type" class="form-control">
+                    <option value="">Select Blood Type...</option>
+                </select>
+            </div>
+
+
+
+            <div class="input-group">
+                <label for="photo_upload">ID Photo</label>
+                <div class="file-upload-wrapper" style="display: flex; align-items: center; gap: 12px;">
+                    <input type="file" id="photo_upload" name="photo_upload" accept="image/*" class="sr-only"
+                        tabindex="-1">
+                    <button type="button" id="btn-upload-photo" class="btn-outline" aria-controls="photo_upload">Choose
+                        Photo</button>
+                    <span id="photo-filename" aria-live="polite">No file chosen</span>
+                    <img id="photo-preview" alt="Selected ID photo preview" src="/api/files/placeholder"
+                        style="width: 48px; height: 48px; border-radius: 6px; object-fit: cover; border: 1px solid var(--color-border);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section card">
+        <h4>Contact & Address</h4>
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="barangay">Barangay <span class="required" aria-hidden="true">*</span></label>
+                <select id="barangay" name="barangay" required aria-required="true" class="form-control">
+                    <option value="">Select Barangay...</option>
+                    <!-- Options populated by JS from constants -->
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="house_address">House Address</label>
+                <input type="text" id="house_address" name="house_address" class="form-control"
+                    placeholder="Purok, Street, Subdivision">
+            </div>
+
+            <div class="input-group">
+                <label for="member_contact">Contact Number</label>
+                <input type="text" id="member_contact" name="member_contact" class="form-control"
+                    placeholder="e.g. 09123456789">
+            </div>
+
+            <div class="input-group">
+                <label for="member_email">Email Address</label>
+                <input type="email" id="member_email" name="member_email" class="form-control"
+                    placeholder="name@example.com">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section card">
+        <h4>Disability & Background</h4>
+        <div class="form-grid">
+            <div class="input-group span-full">
+                <label id="label-disability-cats">Disability Category <span class="required"
+                        aria-hidden="true">*</span></label>
+                <div id="disability_cats_container" class="checkbox-grid" role="group"
+                    aria-labelledby="label-disability-cats">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="mobility_status">
+                    Mobility Status
+                    <span class="tooltip-icon" tabindex="0" aria-label="Show Encoder Guidance" role="button"
+                        style="color: var(--color-primary-text); opacity: 0.7;">&#9432;</span>
+                </label>
+                <div class="tooltip-content" id="mobility-cheat-sheet"
+                    style="display: none; position: absolute; background: white; border: 1px solid var(--color-neutral-300); padding: 10px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 100; max-width: 300px; font-size: 0.85em;">
+                    <strong>1. Full Independence:</strong> Navigates any environment without assistance.<br>
+                    <strong>2. Adaptive Independence (Solo):</strong> Moves solo using tools (Cane/Crutches).<br>
+                    <strong>3. Navigational Support (Situational):</strong> Independent in familiar spaces, but needs a
+                    guide in new/complex areas.<br>
+                    <strong>4. Guided Navigation (Continuous):</strong> Needs a consistent companion for
+                    direction/safety.<br>
+                    <strong>5. Wheeled Mobility (Self-Directed):</strong> Independently operates own wheelchair.<br>
+                    <strong>6. Wheeled Mobility (Supported):</strong> Uses wheelchair but requires an assistant.<br>
+                    <strong>7. Residential / Home-Based:</strong> Home-bound participation.
+                </div>
+                <!-- Dropdown will be populated from constants.py via JS -->
+                <select id="mobility_status" name="mobility_status" class="form-control"
+                    aria-describedby="mobility-cheat-sheet">
+                    <option value="">Select Mobility Status...</option>
+                </select>
+            </div>
+
+            <div class="input-group span-full">
+                <label for="disability_context">Disability Context</label>
+                <textarea id="disability_context" name="disability_context" class="form-control" rows="3"
+                    placeholder="Provide specific descriptions or details about the member's condition, required accommodations, or specific navigational needs..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="education">Highest Education Level</label>
+                <select id="education" name="education" class="form-control">
+                    <option value="">Select Level...</option>
+                    <!-- Populate from constants -->
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="voter_status">Voter Status <span class="required" aria-hidden="true">*</span></label>
+                <select id="voter_status" name="voter_status" required aria-required="true" class="form-control">
+                    <option value="">Select Status...</option>
+                    <!-- Populate from constants -->
+                </select>
+            </div>
+
+            <div class="input-group span-full">
+                <label id="label-skills">Skills & Livelihood</label>
+                <div id="skills_container" class="checkbox-grid" role="group" aria-labelledby="label-skills">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section card">
+        <h4>Organization Tracking & Guardian</h4>
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="membership_status">Membership Status <span class="required"
+                        aria-hidden="true">*</span></label>
+                <select id="membership_status" name="membership_status" required aria-required="true"
+                    class="form-control">
+                    <option value="Active">Active</option>
+                    <option value="Deceased">Deceased</option>
+                    <option value="Transferred Residence">Transferred Residence</option>
+                </select>
+            </div>
+
+            <div class="input-group" id="status-effective-date-group">
+                <label for="status_effective_date">Status Effective Date</label>
+                <input type="date" id="status_effective_date" name="status_effective_date" class="form-control"
+                    aria-describedby="status-effective-date-help">
+                <small id="status-effective-date-help" class="form-help">Use this for the date the selected membership status took effect. Historical records may leave this blank if the exact date is unknown.</small>
+            </div>
+
+            <div class="input-group">
+                <label for="org_scope">Organization Scope</label>
+                <select id="org_scope" name="org_scope" class="form-control">
+                    <option value="">Select Scope...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="org_position">Organization Position</label>
+                <select id="org_position" name="org_position" class="form-control">
+                    <option value="">Select Position...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="guardian_name">Guardian Name</label>
+                <input type="text" id="guardian_name" name="guardian_name" class="form-control">
+            </div>
+
+            <div class="input-group">
+                <label for="guardian_rel">Guardian Relationship</label>
+                <input type="text" id="guardian_rel" name="guardian_rel" class="form-control"
+                    placeholder="e.g. Mother, Sibling">
+            </div>
+
+            <div class="input-group">
+                <label for="guardian_contact">Guardian Contact</label>
+                <input type="text" id="guardian_contact" name="guardian_contact" class="form-control">
+            </div>
+
+            <div class="input-group span-full">
+                <label for="remarks_notes">Remarks / Notes</label>
+                <textarea id="remarks_notes" name="remarks_notes" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden field for updates -->
+    <input type="hidden" id="is_update" name="is_update" value="false">
+    <input type="hidden" id="original_id" name="original_id" value="">
+
+    <div class="form-actions sticky-bottom">
+        <button type="submit" id="btn-save" class="btn-primary" accesskey="s">
+            <u>S</u>ave Record
+        </button>
+        <button type="button" id="btn-cancel" class="btn-secondary" accesskey="x" title="Clear Form / Cancel (Alt+X)">
+            Cancel (<u>X</u>)
+        </button>
+    </div>
+</form>
+<!-- Phase 3: Identity Match Discovery Modal -->
+<dialog id="modal-identity-match" aria-labelledby="match-modal-title" class="modern-modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <div class="modal-header">
+            <h3 id="match-modal-title">?? Possible Identity Match Found</h3>
+            <button type="button" class="btn-close-modal" aria-label="Close dialog"
+                onclick="this.closest('dialog').close()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="margin-bottom: 1rem; color: var(--color-neutral-600);">
+                The system found similar identities in our records. Please verify if the person you are registering is
+                already listed below to prevent duplicate entries.
+            </p>
+
+            <div class="match-list-container card"
+                style="padding: 0; overflow: hidden; margin-bottom: 1.5rem; border: 1px solid var(--color-neutral-200);">
+                <table class="modern-table" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--color-neutral-50); border-bottom: 2px solid var(--color-neutral-200);">
+                            <th class="th-cell">PWD ID</th>
+                            <th class="th-cell">Full Name</th>
+                            <th class="th-cell">Barangay</th>
+                            <th style="padding: 12px; text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="identity-match-tbody">
+                        <!-- Matches populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal-guidance"
+                style="background: #f0f9ff; padding: 1rem; border-radius: 8px; border-left: 4px solid #0ea5e9; font-size: 0.9em; margin-bottom: 1.5rem;">
+                <strong>Instructions:</strong>
+                <ul style="margin-top: 5px; padding-left: 20px;">
+                    <li>If the person matches a record above, click <strong>\"Yes, this is a Duplicate\"</strong> to
+                        cancel the registration.</li>
+                    <li>If this is definitely a different person, click <strong>\"No, Proceed Anyway\"</strong> to save
+                        the new record.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button type="button" id="btn-match-cancel" class="btn-secondary" style="margin-right: auto;">Yes, this is a
+                Duplicate (Cancel)</button>
+            <button type="button" id="btn-match-proceed" class="btn-primary"
+                style="background-color: var(--color-neutral-500); border-color: var(--color-neutral-500);">No, Proceed Anyway</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Phase 4: Contact Number Reuse Warning Modal -->
+<dialog id="modal-phone-match" aria-labelledby="phone-match-modal-title" class="modern-modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <div class="modal-header">
+            <h3 id="phone-match-modal-title">📱 Contact Number Already In Use</h3>
+            <button type="button" class="btn-close-modal" aria-label="Close dialog"
+                onclick="this.closest('dialog').close()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="margin-bottom: 1rem; color: var(--color-neutral-600);">
+                This mobile number is already on file for the member(s) below. This is common for
+                a shared household or guardian phone, so it's just a heads-up &mdash; please
+                confirm it's correct before continuing.
+            </p>
+
+            <div class="match-list-container card"
+                style="padding: 0; overflow: hidden; margin-bottom: 1rem; border: 1px solid var(--color-neutral-200);">
+                <table class="modern-table" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--color-neutral-50); border-bottom: 2px solid var(--color-neutral-200);">
+                            <th class="th-cell">PWD ID</th>
+                            <th class="th-cell">Full Name</th>
+                            <th class="th-cell">Contact Number</th>
+                            <th style="padding: 12px; text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="phone-match-tbody">
+                        <!-- Matches populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button type="button" id="btn-phone-match-cancel" class="btn-secondary" style="margin-right: auto;">Go Back
+                & Edit Number</button>
+            <button type="button" id="btn-phone-match-proceed" class="btn-primary">Continue Anyway</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Phase 3: ID Conflict / Migration Modal -->
+<dialog id="modal-id-warning" aria-labelledby="id-warning-title" class="modern-modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header" id="id-warning-header"
+            style="background: var(--color-danger-bg); color: var(--color-danger-text-strong); border-bottom: 1px solid var(--color-danger-border);">
+            <h3 id="id-warning-title">ID Validation Message</h3>
+            <button type="button" class="btn-close-modal" aria-label="Close dialog"
+                onclick="this.closest('dialog').close()">&times;</button>
+        </div>
+        <div class="modal-body" id="id-warning-body" style="padding: 2rem; text-align: center;">
+            <!-- Content populated by JS -->
+        </div>
+        <div class="modal-footer" id="id-warning-footer" class="modal-footer-end">
+            <!-- Buttons populated by JS -->
+        </div>
+    </div>
+</dialog>
+
+<!-- Phase 2: Cropper Modal -->
+<dialog id="modal-crop-photo" aria-labelledby="crop-modal-title" class="modern-modal">
+    <div class="modal-content" style="max-width: 600px; position: relative;">
+        <div class="modal-header" style="align-items: center;">
+            <h3 id="crop-modal-title">Crop Photo (1:1 Ratio)</h3>
+            <button type="button" id="btn-crop-help" class="btn-outline btn-sm"
+                aria-label="Show Keyboard and Mouse Controls" title="Keyboard & Mouse Controls"
+                style="margin-left: auto; margin-right: 15px; border-radius: 50%; width: 30px; height: 30px; padding: 0; display: flex; align-items: center; justify-content: center; font-weight: bold;">?</button>
+            <button type="button" class="btn-close-modal" aria-label="Close dialog"
+                onclick="this.closest('dialog').close()">&times;</button>
+        </div>
+
+        <!-- Help Overlay (Hidden by default) -->
+        <div id="cropper-help-overlay" class="cropper-help-modal" style="display: none;" aria-live="polite">
+            <h4>Controls Help</h4>
+            <ul>
+                <li><strong>Mouse:</strong> Drag to move, Scroll to zoom</li>
+                <li><strong>Arrows:</strong> Nudge position (1px)</li>
+                <li><strong>Shift + Arrows:</strong> Big nudge (10px)</li>
+                <li><strong>+/- keys:</strong> Zoom in/out</li>
+                <li><strong>R key:</strong> Reset Image Center</li>
+                <li><strong>Enter:</strong> Accept & Crop</li>
+                <li><strong>Esc:</strong> Cancel Crop</li>
+            </ul>
+        </div>
+
+        <!-- Visually Hidden Instructions for Screen Readers (NVDA/JAWS) -->
+        <div class="sr-only" aria-live="polite">
+            Cropper active. To move the image with arrow keys, please switch your screen reader to Focus Mode or Forms
+            Mode (e.g., Insert + Space in NVDA).
+            <span id="cropper-nudge-announcer"></span>
+        </div>
+
+        <div class="modal-body" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <div class="action-hint" aria-hidden="true"
+                style="margin-bottom: 1rem; width: 100%; justify-content: center;">
+                <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> Drag the photo to reposition. Scroll to zoom.
+            </div>
+
+            <!-- Side-by-side layout for Cropper and Preview -->
+            <div
+                style="display: flex; gap: 20px; align-items: flex-start; justify-content: center; width: 100%; flex-wrap: wrap;">
+                <!-- Cropper Target -->
+                <div
+                    style="max-height: 400px; width: 100%; max-width: 400px; overflow: hidden; background: #000; flex: 1;">
+                    <img id="crop-image-target" src="" style="max-width: 100%; display: block;">
+                </div>
+
+                <!-- Live Avatar Preview Container -->
+                <div
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; background: var(--color-neutral-50); border: 1px dashed var(--color-neutral-300); border-radius: 8px;">
+                    <span
+                        style="font-size: 0.8em; color: var(--color-neutral-500); margin-bottom: 8px; font-weight: bold; text-transform: uppercase;">Final
+                        Preview</span>
+                    <div class="cropper-preview"
+                        style="width: 120px; height: 120px; overflow: hidden; border-radius: 50%; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 3px solid var(--color-panel-bg); background: var(--color-neutral-200);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zoom Controls -->
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 15px;">
+                <button type="button" id="btn-crop-zoom-out" class="btn-secondary btn-sm" aria-label="Zoom Out"
+                    title="Zoom Out (-)">
+                    <span aria-hidden="true">&minus;</span>
+                </button>
+                <span id="crop-zoom-level" aria-live="polite"
+                    style="font-size: 0.9em; color: var(--color-neutral-600); min-width: 50px;">100%</span>
+                <button type="button" id="btn-crop-zoom-in" class="btn-secondary btn-sm" aria-label="Zoom In"
+                    title="Zoom In (+)">
+                    <span aria-hidden="true">&plus;</span>
+                </button>
+                <div style="border-left: 1px solid var(--color-neutral-300); height: 24px; margin: 0 5px;"></div>
+                <button type="button" id="btn-crop-reset" class="btn-secondary btn-sm" aria-label="Reset Image"
+                    title="Reset to Center (R)">
+                    <span aria-hidden="true">&#x21bb; Reset</span>
+                </button>
+            </div>
+        </div>
+        <div class="modal-footer modal-footer-end">
+            <button type="button" id="btn-crop-cancel" class="btn-secondary">Cancel</button>
+            <button type="button" id="btn-crop-accept" class="btn-primary">Accept & Crop</button>
+        </div>
+    </div>
+</dialog>

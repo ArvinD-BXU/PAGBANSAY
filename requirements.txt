@@ -1,0 +1,35 @@
+# =============================================================
+# DEPENDENCY LOCK FILE ("Time Capsule")
+# Generated: 2026-03-05
+# Purpose: Freezes every package to its exact version so the
+#          project can be reproduced identically in the future.
+# Usage:   .venv\Scripts\pip install -r requirements.txt
+# =============================================================
+
+# --- Core Dependencies (what our app directly uses) ---
+fastapi==0.129.0
+pydantic==2.12.3
+pywebview==6.1
+uvicorn==0.41.0
+xlsxwriter==3.2.9
+python-multipart==0.0.22
+Pillow==11.1.0
+
+# --- Sub-Dependencies (automatically pulled in by the above) ---
+annotated-doc==0.0.4
+annotated-types==0.7.0
+anyio==4.12.1
+bottle==0.13.4
+cffi==2.0.0
+click==8.3.1
+clr_loader==0.2.10
+colorama==0.4.6
+h11==0.16.0
+idna==3.11
+proxy_tools==0.1.0
+pycparser==3.0
+pydantic_core==2.41.4
+pythonnet==3.0.5
+starlette==0.52.1
+typing-inspection==0.4.2
+typing_extensions==4.15.0
